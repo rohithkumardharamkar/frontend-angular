@@ -1,0 +1,15 @@
+<div *ngIf="loading" class="loading">Loading campaign details...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div class="campaign-card" *ngIf="!loading && campaign">
+  <h2>{{ campaign.campaign_name }}</h2>
+
+  <img *ngIf="campaign.campaign_photo" [src]="'data:image/png;base64,' + campaign.campaign_photo" alt="Campaign Image" class="campaign-image" />
+
+  <p><strong>Description:</strong> {{ campaign.description }}</p>
+  <p><strong>Goal:</strong> ₹{{ campaign.target_amount }}</p>
+  <p><strong>Raised:</strong> ₹{{ campaign.raised_amount || 0 }}</p>
+  <p><strong>Location:</strong> {{ campaign.location }}</p>
+  <p><strong>Ends in:</strong> {{ calculateDaysLeft() }} days</p>
+  <p><strong>Status:</strong> {{ campaign.status }}</p>
+</div>

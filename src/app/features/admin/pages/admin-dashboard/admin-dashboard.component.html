@@ -1,0 +1,66 @@
+<div class="admin">
+  <!-- Admin Sidebar -->
+  <div class="sidebar">
+    <div class="admin-profile-section">
+      <img src="admin.png" alt="Admin Logo" class="admin-logo" />
+      <p class="admin-name">Welcome, {{ 'Admin' }}</p>
+    </div>
+    <nav>
+      <a
+        [routerLink]="['/admin']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+
+      <a
+        [routerLink]="['/admin/management']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <i class="fas fa-users"></i> Management
+      </a>
+
+      <a
+        [routerLink]="['/admin/operations']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <i class="fas fa-cogs"></i> Operations
+      </a>
+
+      <a
+        [routerLink]="['/admin/notifications']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <i class="fas fa-bell"></i> Notifications
+      </a>
+
+      <a
+        [routerLink]="['/admin/insights']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <i class="fas fa-chart-line"></i> Insights
+      </a>
+
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showFullProfile" (click)="closeModal()">
+  <div class="modal-profile" (click)="$event.stopPropagation()">
+    <img [src]="" alt="Profile" class="modal-photo" />
+  </div>
+</div>

@@ -1,0 +1,109 @@
+chatbot.component.html
+<div class="chatbot-container">
+  <!-- Header -->
+  <!-- <div class="chatbot-header">
+    <div class="header-content">
+      <div class="bot-info">
+        <div class="bot-avatar">🤖</div>
+        <div class="bot-details">
+          <h3>Campaign Analysis AI</h3>
+          <span class="status" [class.online]="isConnected">
+            {{ isConnected ? 'Online' : 'Connecting...' }}
+          </span>
+        </div>
+      </div>
+      <button class="clear-btn" (click)="clearChat()">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  </div> -->
+
+  <!-- Chat Messages Area -->
+  <div class="chat-messages" #chatContainer>
+    <div class="message-wrapper" *ngFor="let chat of chatHistory; let i = index">
+      
+      <!-- User Message -->
+      <div class="message user-message">
+        <div class="message-content">
+          <div class="message-bubble user-bubble">
+            {{ chat.userMessage }}
+            <div class="message-time">{{ chat.timestamp }}</div>
+          </div>
+        </div>
+        <div class="user-avatar">👤</div>
+      </div>
+
+      <!-- Bot Response -->
+      <div class="message bot-message" *ngIf="chat.botResponse || chat.isTyping">
+        <div class="bot-avatar">🤖</div>
+        <div class="message-content">
+          <div class="message-bubble bot-bubble">
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" *ngIf="chat.isTyping && !chat.displayedResponse">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <!-- Bot Response with word-by-word animation -->
+            <div class="response-text" *ngIf="chat.displayedResponse">
+              <div [innerHTML]="chat.displayedResponse" class="formatted-response"></div>
+              <!-- <div class="message-time" *ngIf="!chat.isTyping">{{ chat.timestamp | date:'HH:mm' }}</div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Initial Loading -->
+    <div class="message bot-message" *ngIf="isLoadingData">
+      <div class="bot-avatar">🤖</div>
+      <div class="message-content">
+        <div class="message-bubble bot-bubble">
+          <div class="loading-text">
+            <div class="spinner"></div>
+            Loading campaign data...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <!-- <div class="quick-actions" *ngIf="!isLoadingData && campaignData">
+    <button 
+      class="action-btn category-btn"
+      (click)="sendCategoryAnalysis()"
+      [disabled]="isProcessing">
+      📊 Category Analysis
+    </button>
+    
+    <button 
+      class="action-btn fraud-btn"
+      (click)="sendFraudAnalysis()"
+      [disabled]="isProcessing">
+      ⚠️ Fraud Detection
+    </button>
+  </div> -->
+
+  <!-- Input Area
+  <div class="chat-input">
+    <div class="input-container">
+      <input 
+        type="text" 
+        [(ngModel)]="currentMessage"
+        (keyup.enter)="sendCustomQuestion()"
+        placeholder="Ask me anything about the campaign data..."
+        [disabled]="isProcessing || isLoadingData"
+        class="message-input">
+      
+      <button 
+        class="send-button"
+        (click)="sendCustomQuestion()"
+        [disabled]="!currentMessage?.trim() || isProcessing || isLoadingData">
+        {{ isProcessing ? '⏳' : '➤' }}
+      </button>
+    </div>
+  </div> -->
+</div>

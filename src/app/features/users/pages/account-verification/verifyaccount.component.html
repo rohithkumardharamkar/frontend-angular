@@ -1,0 +1,28 @@
+<div class="register">
+  <div class="logo">
+    <img src="logo.png" alt="logo" />
+  </div>
+  <div class="search">
+    <form class="searchcon" (ngSubmit)="onVerify()" [formGroup]="verifyform">
+      <div><h1>Enter Security Code</h1></div>
+      <div>Please Enter OTP sent to your email to verify your Account</div>
+      <div class="mb-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter OTP"
+          formControlName="otp"
+          maxlength="6"
+        />
+        <span *ngIf="verifyform.get('otp')?.invalid && verifyform.get('otp')?.touched">
+          <span *ngIf="verifyform.get('otp')?.errors?.['required']">OTP is Required</span>
+          <span *ngIf="verifyform.get('otp')?.errors?.['pattern']">Invalid OTP</span>
+        </span>
+      </div>
+      <div>
+        <button>continue</button>
+        <button [routerLink]="['/']">cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

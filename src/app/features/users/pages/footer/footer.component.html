@@ -1,0 +1,124 @@
+<app-content-1></app-content-1>
+<app-testimonials></app-testimonials>
+<div class="faqs">
+  <div class="faq-container">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+    <div class="header-underline"></div>
+  </div>
+  
+  <div class="faq-list">
+    <div 
+      class="faq-item" 
+      *ngFor="let faq of faqs; let i = index"
+      [class.active]="faq.isOpen"
+    >
+      <div class="faq-question" (click)="toggleFaq(i)">
+        <span class="question-text">{{ faq.question }}</span>
+        <span class="toggle-icon" [class.rotated]="faq.isOpen">
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      
+      <div class="faq-answer" [class.open]="faq.isOpen">
+        <div class="answer-content">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <div class="love-section">
+    <div class="love-content">
+      <h2 class="love-title">
+        Kindness is a ripple that never ends <span class="heart">🌊</span>
+      </h2>
+      <p class="love-subtitle">Be the wave with Altrusys</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Newsletter Section -->
+    <div class="newsletter-section">
+      <h3 class="newsletter-title">SIGN UP FOR THE NEWSLETTER HERE:</h3>
+      <form class="newsletter-form" (submit)="onSubscribe($event)">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Name" class="form-input" required>
+          <input type="email" name="email" placeholder="Email" class="form-input" required>
+          <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+        </div>
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+      </form>
+    </div>
+
+    <!-- Footer Main Content -->
+    <div class="footer-content">
+      <div class="footer-section organization-info">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <img src="logo.png" alt="Altrusys Logo">
+          </div>
+          <div class="org-name">
+            <h2>Altrusys</h2>
+            <p class="subtitle">Uplifting Lives, One Act of Kindness at a Time</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-heading">ABOUT US</h4>
+        <ul class="footer-links">
+          <li><a [routerLink]="['/about']">Overview</a></li>
+          <li><a [routerLink]="['/mission']">Mission & Vision</a></li>
+          <li><a href="#">Financials</a></li>
+          <li><a [routerLink]="['/donor-wall']">Our Donor Wall</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-heading">TAKE ACTION</h4>
+        <ul class="footer-links">
+          <li><a [routerLink]="['/campaigns']">Donate</a></li>
+          <li><a [routerLink]="['/receipts']">Donation Receipt</a></li>
+          <li><a href="#">Legacy</a></li>
+          <li><a href="#">Other Ways To Help</a></li>
+          <li><a>Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-heading">RESOURCES</h4>
+        <ul class="footer-links">
+          <li><a href="#">Latest Blog</a></li>
+          <li><a href="#">Press Coverage</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 Altrusys. All rights reserved.</p>
+     
+    </div>
+  </div>
+</footer>
+
+<!-- Thank You Modal -->
+<div class="modal-backdrop" *ngIf="showThankYouModal">
+  <div class="modal-content">
+    <h2>Thank You!</h2>
+    <p>You have successfully subscribed to our newsletter.</p>
+    <button (click)="closeModal()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="ngo-detail-container" *ngIf="!isLoading; else loading">
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>  <!-- Header Section -->
+  <div class="ngo-header" *ngIf="ngoData">
+    <div class="ngo-main-info">
+
+      <div class="ngo-image-section">
+        <img [src]="ngoData.photo" alt="NGO Image" class="ngo-image" />
+        <div class="ngo-status">
+          <span
+            class="status-badge"
+            [ngClass]="ngoData.blacklisted ? 'blacklisted' : 'verified'"
+          >
+            {{ ngoData.blacklisted ? 'Blacklisted' : 'Verified' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="ngo-basic-info">
+        <h1 class="ngo-name">{{ ngoData.name || 'N/A' }}</h1>
+
+        <div class="ngo-category">
+          <span class="category-tag">{{ ngoData.mission || 'No mission specified' }}</span>
+        </div>
+
+        <div class="location-info" *ngIf="ngoData.address">
+          <i class="location-icon">📍</i>
+          <span>{{ ngoData.address }}</span>
+        </div>
+
+        <div class="owner-info" >
+          <h3>Organization Details</h3>
+          <p><strong>Founder:</strong> {{ ngoData.user_name|| 'N/A' }}</p>
+          <p><strong>Email:</strong> {{ ngoData.user_email || 'N/A' }}</p>
+          <p><strong>Mobile:</strong> {{ ngoData.user_mobile || 'N/A' }}</p>
+          <p><strong>Registration Date:</strong> {{ ngoData.reg| date: 'medium' }}</p>
+        </div>
+
+        <div class="action-buttons mt-3">
+          <button
+            class="btn btn-outline-danger favorite-btn d-flex align-items-center gap-2"
+            [disabled]="isLoading"
+
+          >
+            <i
+              class="fa-heart"
+              [ngClass]="isFavorite ? 'fas' : 'far'"
+              style="font-size: 1.2rem;"
+            ></i>
+            <span>{{ isFavorite ? 'Favorite' : 'Add to Favorites' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="ngo-stats">
+      <div class="stat-card">
+        <h3>Total Donations</h3>
+        <p class="stat-value">{{ formatCurrency(ngoData.total_donation_amount || 0) }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Active Campaigns</h3>
+        <p class="stat-value">{{ campaigns.length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Beneficiaries</h3>
+        <p class="stat-value">{{ ngoData.total_beneficiaries || 0 }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Rating</h3>
+        <div class="rating">
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+          <span class="rating-value">{{ngoData.average_rating || '0.0'}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+
+</div>
+
+<ng-template #loading>
+  <div class="loading-message">Loading NGO details...</div>
+</ng-template>

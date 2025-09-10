@@ -1,0 +1,15 @@
+<div class="chat-button">
+
+  <div>
+    <input type="text" placeholder="Type your question" #question>
+    <button (click)="sendQ(question.value)">Send</button>
+    <button type="submit" (click)="sendMessage()">Analyze</button>
+    <button type="submit" (click)="sendMessage1()">Fraud Campaigns</button>
+
+  </div>
+     
+      <div>
+        {{data}}
+      </div>
+      
+</div>

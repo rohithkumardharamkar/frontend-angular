@@ -1,0 +1,42 @@
+/* Preview Image */
+.preview-img {
+  max-height: 200px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Media Item */
+.media-item {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.media-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Media Image */
+.media-img {
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Overlay on Hover */
+.media-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0));
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.media-item:hover .media-overlay {
+  opacity: 1;
+}

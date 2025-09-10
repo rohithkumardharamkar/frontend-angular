@@ -1,0 +1,112 @@
+<div class="ngo" *ngIf="!loading && ngo">
+  <!-- Sidebar Navigation -->
+  <div class="con1">
+    <!-- NGO Profile Section -->
+    <div class="profile">
+      <div class="profile-section">
+         <div class="profile-img-wrapper" (click)="openModal()">
+          <img
+            *ngIf="ngo.ngo_photo"
+            [src]="'data:image/png;base64,' + ngo.ngo_photo"
+            alt="NGO Logo"
+            class="ngo-logo"
+          />
+             <img
+            *ngIf="!ngo.ngo_photo"
+            src="admin.png"
+            alt="NGO Logo"
+            class="ngo-logo"
+          />
+        </div>
+        <i class="fa-solid fa-badge-check"></i>
+        <i class="fa-light fa-badge-check"></i>
+<i class="fa-solid fa-badge-check"></i>
+        <p class="ngo-name">
+          Welcome, {{ ngo.owner_details.user_name || 'NGO User' }}
+          <i class="fa-solid fa-badge-check verified-name-badge"></i>
+          <i class="fa-solid fa-badge-check"></i>
+                              <i *ngIf=" ngo?.is_verified "  class="fa-solid fa-check"></i>
+
+        </p>
+
+      </div>
+
+      <!-- Sidebar Menu -->
+      <div class="nav-wrapper">
+        <nav>
+          <a
+            [routerLink]="['/ngos/analytics']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a>
+          <a
+            [routerLink]="['/ngos/campaignss']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fas fa-bullhorn"></i> Campaigns
+          </a>
+          <a
+            [routerLink]="['/ngos/campaigndonations']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fas fa-hand-holding-usd"></i> Donors
+          </a>
+          <a
+            [routerLink]="['/ngos/uploads']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fas fa-file-upload"></i> Documents
+          </a>
+
+          <a
+            [routerLink]="['/ngos/myprofile']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fas fa-cog"></i> Settings
+          </a>
+
+          <!-- Logout -->
+          <button class="logout-btn" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<!-- Modal -->
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showFullProfile" (click)="closeModal()">
+  <div class="modal-profile" (click)="$event.stopPropagation()">
+    <img
+      [src]="'data:image/png;base64,' + ngo.ngo_photo"
+      alt="Profile"
+      class="modal-photo" *ngIf="ngo.ngo_photo"
+    />
+
+    <img *ngIf="!ngo.ngo_photo"
+      src="admin.png"
+      alt="Profile"
+      class="modal-photo"
+    />
+  </div>
+</div>
+
+
+<!-- Loading State -->
+<div *ngIf="loading" class="spinner"></div>
+
+<!-- Error State -->
+<div *ngIf="error" class="error">{{ error }}</div>

@@ -1,0 +1,195 @@
+<!-- signup.component.html -->
+<form class="signup" [formGroup]="registerForm" (ngSubmit)="onRegister()" novalidate>
+
+  <!-- Full Name Field -->
+  <div class="mb-4">
+    <label for="user_name" class="form-label fw-semibold text-muted">Full Name</label>
+    <div class="input-group">
+      <span class="input-group-text bg-light border-end-0">
+        <i class="fas fa-user text-muted"></i>
+      </span>
+      <input
+        type="text"
+        id="user_name"
+        class="form-control border-start-0 py-2"
+        [class.is-invalid]="(f['user_name'].touched && f['user_name'].invalid) || fieldErrors['user_name']"
+        placeholder="Enter your full name"
+        formControlName="user_name"
+        autocomplete="name">
+    </div>
+
+    <!-- Client-side validation errors -->
+    <div class="invalid-feedback d-block" *ngIf="f['user_name'].touched && f['user_name'].invalid">
+      <small *ngIf="f['user_name'].errors?.['required']">
+        <i class="fas fa-exclamation-circle me-1"></i>
+        Full Name is required
+      </small>
+      <small *ngIf="f['user_name'].errors?.['pattern']">
+        <i class="fas fa-exclamation-circle me-1"></i>
+        Full Name can only contain letters and spaces
+      </small>
+    </div>
+
+    <!-- Server-side validation error -->
+    <div class="invalid-feedback d-block" *ngIf="fieldErrors['user_name']">
+      <small>
+        <i class="fas fa-exclamation-triangle me-1"></i>
+        {{ fieldErrors['user_name'] }}
+      </small>
+    </div>
+  </div>
+
+  <!-- Email Field -->
+  <div class="mb-4">
+    <label for="user_email" class="form-label fw-semibold text-muted">Email Address</label>
+    <div class="input-group">
+      <span class="input-group-text bg-light border-end-0">
+        <i class="fas fa-envelope text-muted"></i>
+      </span>
+      <input
+        type="email"
+        id="user_email"
+        class="form-control border-start-0 py-2"
+        [class.is-invalid]="(f['user_email'].touched && f['user_email'].invalid) || fieldErrors['user_email']"
+        placeholder="Enter your email address"
+        formControlName="user_email"
+        autocomplete="email">
+    </div>
+
+    <!-- Client-side validation errors -->
+    <div class="invalid-feedback d-block" *ngIf="f['user_email'].touched && f['user_email'].invalid">
+      <small *ngIf="f['user_email'].errors?.['required']">
+        <i class="fas fa-exclamation-circle me-1"></i>
+        Email is required
+      </small>
+      <small *ngIf="f['user_email'].errors?.['pattern']">
+        <i class="fas fa-exclamation-circle me-1"></i>
+        Please enter a valid email address
+      </small>
+    </div>
+
+    <!-- Server-side validation error -->
+    <div class="invalid-feedback d-block" *ngIf="fieldErrors['user_email']">
+      <small>
+        <i class="fas fa-exclamation-triangle me-1"></i>
+        {{ fieldErrors['user_email'] }}
+      </small>
+    </div>
+  </div>
+
+  <!-- Password Field -->
+  <div class="mb-4 position-relative">
+    <label for="user_password" class="form-label fw-semibold text-muted">Password</label>
+    <div class="input-group">
+      <span class="input-group-text bg-light border-end-0">
+        <i class="fas fa-lock text-muted"></i>
+      </span>
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        id="user_password"
+        class="form-control border-start-0 border-end-0 py-2"
+        [class.is-invalid]="(f['user_password'].touched && f['user_password'].invalid) || fieldErrors['user_password']"
+        [class.is-valid]="f['user_password'].touched && f['user_password'].valid && !fieldErrors['user_password']"
+        placeholder="Create a strong password"
+        formControlName="user_password"
+        autocomplete="new-password">
+
+      <!-- Password visibility toggle -->
+      <button
+        type="button"
+        id="show-password"
+        class="input-group-text bg-light border-start-0 password-toggle"
+        (click)="togglePasswordVisibility()"
+        tabindex="-1">
+        <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+      </button>
+    </div>
+
+    <!-- Client-side validation errors -->
+    <div class="invalid-feedback d-block" *ngIf="f['user_password'].touched && f['user_password'].invalid">
+      <small *ngIf="f['user_password'].errors?.['required']">
+        <i class="fas fa-exclamation-circle me-1"></i>
+        Password is required
+      </small>
+
+      <!-- Password complexity validation -->
+      <ng-container *ngIf="f['user_password'].value && !f['user_password'].errors?.['required']">
+        <small *ngIf="f['user_password'].errors?.['minlength']" class="d-block mb-1">
+          <i class="fas fa-exclamation-circle me-1"></i>
+          Password must be at least 8 characters long
+        </small>
+        
+        <div *ngIf="f['user_password'].value" class="password-requirements mt-2">
+          <small class="d-block mb-2 text-muted">
+            <i class="fas fa-info-circle me-1"></i>
+            Password requirements:
+          </small>
+          <ul class="list-unstyled ms-3 small">
+            <li class="mb-1" [class.text-success]="checkHasNumber(f['user_password'].value)" [class.text-danger]="!checkHasNumber(f['user_password'].value)">
+              <i class="fas me-1" [class.fa-check-circle]="checkHasNumber(f['user_password'].value)" [class.fa-times-circle]="!checkHasNumber(f['user_password'].value)"></i>
+              At least one number
+            </li>
+            <li class="mb-1" [class.text-success]="checkHasUpperCase(f['user_password'].value)" [class.text-danger]="!checkHasUpperCase(f['user_password'].value)">
+              <i class="fas me-1" [class.fa-check-circle]="checkHasUpperCase(f['user_password'].value)" [class.fa-times-circle]="!checkHasUpperCase(f['user_password'].value)"></i>
+              At least one uppercase letter
+            </li>
+            <li class="mb-1" [class.text-success]="checkHasLowerCase(f['user_password'].value)" [class.text-danger]="!checkHasLowerCase(f['user_password'].value)">
+              <i class="fas me-1" [class.fa-check-circle]="checkHasLowerCase(f['user_password'].value)" [class.fa-times-circle]="!checkHasLowerCase(f['user_password'].value)"></i>
+              At least one lowercase letter
+            </li>
+            <li class="mb-1" [class.text-success]="checkHasSpecialChar(f['user_password'].value)" [class.text-danger]="!checkHasSpecialChar(f['user_password'].value)">
+              <i class="fas me-1" [class.fa-check-circle]="checkHasSpecialChar(f['user_password'].value)" [class.fa-times-circle]="!checkHasSpecialChar(f['user_password'].value)"></i>
+              At least one special character ($!%*?&)
+            </li>
+          </ul>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Server-side validation error -->
+    <div class="invalid-feedback d-block" *ngIf="fieldErrors['user_password']">
+      <small>
+        <i class="fas fa-exclamation-triangle me-1"></i>
+        {{ fieldErrors['user_password'] }}
+      </small>
+    </div>
+  </div>
+
+  <!-- Login Link -->
+  <div class="mb-4 text-center">
+    <span class="text-muted small">Already have an account? </span>
+    <a [routerLink]="['/auth/login']" class="text-decoration-none fw-medium">
+      Sign in here
+    </a>
+  </div>
+
+  <!-- General Messages -->
+  <div class="mb-4" *ngIf="generalError || successMessage">
+    <div class="alert alert-danger border-0 py-2" *ngIf="generalError" role="alert">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      <small>{{ generalError }}</small>
+    </div>
+    <div class="alert alert-success border-0 py-2" *ngIf="successMessage" role="alert">
+      <i class="fas fa-check-circle me-2"></i>
+      <small>{{ successMessage }}</small>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="d-grid">
+    <button 
+      class="btn btn-primary btn-lg fw-semibold" 
+      type="submit" 
+      [disabled]="registerForm.invalid || submitting">
+      <span *ngIf="!submitting">
+        <i class="fas fa-user-plus"></i>
+        Get Started
+      </span>
+      <span *ngIf="submitting">
+        <div class="spinner-border spinner-border-sm " role="status"></div>
+        Creating Account...
+      </span>
+    </button>
+  </div>
+
+</form>

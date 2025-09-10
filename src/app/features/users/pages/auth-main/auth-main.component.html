@@ -1,0 +1,44 @@
+<!-- register.component.html -->
+<div class="register d-flex">
+  <!-- Logo Section -->
+  <div class="logo col-lg-6 col-md-5 d-none d-md-flex flex-column justify-content-center align-items-center position-relative">
+    <div class="logo-overlay"></div>
+    <div class="logo-content text-center position-relative z-3">
+      <img src="mainimg.png" alt="logo" class="img-fluid logo-image" />
+    </div>
+  </div>
+
+  <!-- Signup Section -->
+  <div class="signup col-lg-6 col-md-7 col-12 d-flex flex-column justify-content-center px-4 py-3">
+    <div class="signup-container mx-auto w-100" style="max-width: 480px;">
+      <!-- Auth Navigation -->
+      <nav class="auth-nav mb-3">
+        <div class="nav nav-pills nav-fill bg-light rounded-pill p-1" role="tablist">
+          <a 
+            [routerLink]="['/auth/login']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link rounded-pill fw-semibold text-decoration-none transition-all"
+          >
+            <i class="fas fa-sign-in-alt me-1"></i>
+            Login
+          </a>
+          <a 
+            [routerLink]="['/auth/register']" 
+            routerLinkActive="active"
+            class="nav-link rounded-pill fw-semibold text-decoration-none transition-all"
+          >
+            <i class="fas fa-user-plus me-1"></i>
+            Signup
+          </a>
+        </div>
+      </nav>
+
+      <!-- Router Outlet for Forms -->
+      <div class="form-container p-3">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+  </div>
+</div>

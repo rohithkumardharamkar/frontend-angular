@@ -1,0 +1,109 @@
+<div class="container my-4">
+
+  <!-- Filters Section -->
+  <div class="row mb-4 g-3 align-items-end">
+    <div class="col-md-4">
+      <label for="searchName" class="form-label fw-semibold">Search Campaign by Name</label>
+      <input
+        id="searchName"
+        type="text"
+        class="form-control"
+        placeholder="Enter campaign name..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchTermChange($event)"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label for="locationSelect" class="form-label fw-semibold">Filter by Location</label>
+      <select
+        id="locationSelect"
+        class="form-select"
+        [(ngModel)]="searchLocation"
+        (change)="onFilterChange()"
+      >
+        <option value="">All Locations</option>
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label for="categorySelect" class="form-label fw-semibold">Filter by Category</label>
+      <select
+        id="categorySelect"
+        class="form-select"
+        [(ngModel)]="searchCategory"
+        (change)="onFilterChange()"
+      >
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2 text-end">
+      <button class="btn btn-secondary mt-2" (click)="resetFilters()">
+        Reset Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Campaign Cards -->
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let campaign of campaigns">
+      <div class="card campaign-card h-100 shadow-sm border-0 rounded-3">
+        <img
+          [src]="campaign.campaign.campaign_photo ? 'data:image/png;base64,' + campaign.campaign.campaign_photo : 'assets/logo.png'"
+          class="card-img-top rounded-top campaign-img"
+          alt="{{ campaign.campaign.campaign_name }}"
+        />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary">{{ campaign.campaign.campaign_name }}</h5>
+          <p class="card-text text-truncate" [title]="campaign.campaign.description || 'No description available.'">
+            {{ campaign.campaign.description || 'No description available.' }}
+          </p>
+
+          <ul class="list-unstyled mb-3 small text-muted">
+            <li><strong>Location:</strong> {{ campaign.campaign.location || '-' }}</li>
+            <li><strong>Category:</strong> {{ campaign.campaign.category || '-' }}</li>
+            <li><strong>Goal:</strong> {{ campaign.campaign.target_amount | currency:'INR' }}</li>
+            <li><strong>Raised:</strong> {{ campaign.campaign.raised_amount | currency:'INR' }}</li>
+            <li><strong>Supporters:</strong> {{ campaign.campaign.supporters || 0 }}</li>
+          </ul>
+
+          <button id="abc"
+            class="btn btn-outline mt-auto"
+            (click)="viewBeneficiaries(campaign.campaign.campaign_id)"
+          >
+            View Beneficiaries
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- No campaigns found -->
+    <div class="col-12" *ngIf="campaigns.length === 0">
+      <p class="text-center text-muted fst-italic">
+        No campaigns found with the current filters.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <nav aria-label="Campaigns pagination" class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-sm">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="goToPage(currentPage - 1)" aria-label="Previous page">
+          &laquo;
+        </button>
+      </li>
+      <li class="page-item active">
+        <span class="page-link">{{ currentPage }}</span>
+      </li>
+      <li class="page-item">
+        <button class="page-link" (click)="goToPage(currentPage + 1)" aria-label="Next page">
+          &raquo;
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>

@@ -1,0 +1,26 @@
+<div class="register">
+    <div class="logo">
+      <img src="logo.png" alt="logo" />
+    </div>
+    <div class="search">
+        <form class="searchcon" (ngSubmit)="searchAccount()" [formGroup]="searchform">
+            <div><h1>Find your Account</h1></div>
+            <div>Please Enter your email to search your Account</div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="Email address" formControlName="user_email" >
+              <span *ngIf="searchform.get('user_email')?.invalid && searchform.get('user_email')?.touched">
+                <span *ngIf="searchform.get('user_email')?.errors?.['user_email']">Invalid Email</span>
+                <span *ngIf="searchform.get('user_email')?.errors?.['required']">Email is Required</span>
+              </span>
+             
+            </div>
+            <span>{{message}}</span>
+            <span>{{error}}</span>
+            <button type="submit" [disabled]="searchform.invalid">search</button>
+            <button type="submit" (click)="cancel()" >cancel</button>
+
+         
+        </form>
+    </div>
+  </div>
+  

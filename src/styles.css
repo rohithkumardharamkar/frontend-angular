@@ -1,0 +1,64 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+/* 🌞 Light Theme (default) */
+:root {
+  --bg-color: #ffffff;         /* White background */
+  --text-color: #212529;       /* Dark gray for readability */
+  --card-bg: #ffffff;          /* Card background */
+  --primary-color: #2b6777;    /* Teal-blue */
+  --secondary-color: #6c757d;  /* Muted gray */
+  --button-bg: #2b6777;
+  --button-text: #ffffff;
+  --button-hover-bg: #1e4d5b;
+  --box-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* 🌙 Dark Theme */
+.dark-theme {
+  --bg-color: #000000;
+  --text-color: #f1f1f1;
+  --card-bg: #1a1a1a;
+  --primary-color: #4dabf7;
+  --secondary-color: #bbbbbb;
+  --button-bg: #ffffff;
+  --button-text: #000000;
+  --button-hover-bg: #e0e0e0;
+  --box-shadow: rgba(255, 255, 255, 0.2);
+}
+
+/* Apply variables globally */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Example Card */
+.card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px var(--box-shadow);
+}
+
+/* Example Button */
+/* button {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: var(--button-hover-bg);
+} */
+

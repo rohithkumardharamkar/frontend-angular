@@ -1,0 +1,78 @@
+<div class="container my-4">
+
+  <!-- Campaign Reports Table -->
+  <div *ngIf="!loading && campaignReports.length > 0" class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Campaign Title</th>
+          <th>Campaign ID</th>
+          <th>Total Reports</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let campaign of campaignReports; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ campaign.campaign_title }}</td>
+          <td class="text-break">{{ campaign.campaign_id }}</td>
+          <td>{{ campaign.total_reports }}</td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" (click)="viewReports(campaign.ngo_id)">
+              Reports
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="blacklistNGO(campaign.ngo_id)">
+              Blacklist
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No Reports Message -->
+  <div *ngIf="!loading && campaignReports.length === 0" class="alert alert-info text-center">
+    No reports available.
+  </div>
+
+  <!-- Reports Modal -->
+  <div *ngIf="showModal" class="custom-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Reports for: {{ selectedCampaign?.campaign_title }}</h5>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="!selectedCampaign?.reports?.length" class="alert alert-secondary text-center">
+          No individual reports for this campaign.
+        </div>
+
+        <div *ngIf="selectedCampaign?.reports?.length > 0" class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User ID</th>
+                <th>Summary</th>
+                <th>Reported At</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rpt of selectedCampaign.reports; let j = index">
+                <td>{{ j + 1 }}</td>
+                <td class="text-break">{{ rpt.user_id }}</td>
+                <td class="text-wrap">{{ rpt.report_summary }}</td>
+                <td>{{ rpt.created_at | date: 'short' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>

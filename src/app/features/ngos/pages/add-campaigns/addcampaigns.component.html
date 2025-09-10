@@ -1,0 +1,136 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h1 class="profile-title"><i class="icon-organization"></i> Spark a Cause</h1>
+    <p class="profile-subtitle">Launch your campaign and inspire change</p>
+  </div>
+
+
+
+  <!-- Form -->
+  <div class="form-wrapper">
+    <form class="campaign-form profile-form" [formGroup]="campaignForm" (ngSubmit)="onCampaignSubmit()">
+
+      <div class="row-container">
+        <div class="form-group">
+          <label>Campaign Name:</label>
+          <input type="text" class="form-input" formControlName="campaign_name" placeholder="Campaign Name" />
+          <div
+            *ngIf="(campaignForm.get('campaign_name')?.touched || submitted) && campaignForm.get('campaign_name')?.invalid">
+            <small class="error-message" *ngIf="campaignForm.get('campaign_name')?.errors?.['required']">
+              Campaign Name is required
+            </small>
+            <small class="error-message" *ngIf="campaignForm.get('campaign_name')?.errors?.['pattern']">
+              Special characters are not allowed
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Location:</label>
+          <select class="form-select" formControlName="campaign_location">
+            <option value="">--select--</option>
+            <option value="Telangana">Telangana</option>
+            <option value="TamilNadu">Tamil Nadu</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+          <div
+            *ngIf="(campaignForm.get('campaign_location')?.touched || submitted) && campaignForm.get('campaign_location')?.invalid">
+            <small class="error-message">Location is required</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-container">
+        <div class="form-group">
+          <label>Campaign Date:</label>
+          <input type="date" class="form-input" formControlName="campaign_date" [attr.min]="today" />
+          <div
+            *ngIf="(campaignForm.get('campaign_date')?.touched || submitted) && campaignForm.get('campaign_date')?.invalid">
+            <small class="error-message">Date is required and cannot be in the past</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Campaign Category:</label>
+          <select class="form-select" formControlName="campaign_category">
+            <option value="">--select category--</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="Environment">Environment</option>
+            <option value="Animal Welfare">Animal Welfare</option>
+            <option value="Disaster Relief">Disaster Relief</option>
+          </select>
+          <div
+            *ngIf="(campaignForm.get('campaign_category')?.touched || submitted) && campaignForm.get('campaign_category')?.invalid">
+            <small class="error-message">Category is required</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-container">
+        <div class="form-group">
+          <label>Target Amount:</label>
+          <input type="text" class="form-input" formControlName="target_amount" placeholder="Target Amount" />
+          <div
+            *ngIf="(campaignForm.get('target_amount')?.touched || submitted) && campaignForm.get('target_amount')?.invalid">
+            <small class="error-message" *ngIf="campaignForm.get('target_amount')?.errors?.['required']">Target Amount
+              is required</small>
+            <small class="error-message" *ngIf="campaignForm.get('target_amount')?.errors?.['min']">Minimum amount is
+              ₹100</small>
+            <small class="error-message" *ngIf="campaignForm.get('target_amount')?.errors?.['max']">Maximum allowed is
+              ₹1,00,00,000</small>
+            <small class="error-message" *ngIf="campaignForm.get('target_amount')?.errors?.['pattern']">Enter a valid
+              number (no symbols, decimals, or leading zeros)</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Campaign Logo:</label>
+          <input type="file" class="form-input" (change)="onFileSelected($event)" accept="image/*" />
+          <small *ngIf="fileError" class="error-message">{{ fileError }}</small>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description:</label>
+        <textarea class="form-textarea" formControlName="campaign_description" placeholder="Campaign Description"
+          maxlength="2000"></textarea>
+        <div
+          *ngIf="(campaignForm.get('campaign_description')?.touched || submitted) && campaignForm.get('campaign_description')?.invalid">
+          <small class="error-message"
+            *ngIf="campaignForm.get('campaign_description')?.errors?.['required']">Description is required</small>
+          <small class="error-message"
+            *ngIf="campaignForm.get('campaign_description')?.errors?.['maxlength']">Description cannot exceed 2000
+            characters</small>
+        </div>
+      </div>
+
+
+      <!-- Global Error Alert -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        <i class="icon-alert-circle"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSubmitting">
+          <i *ngIf="isSubmitting" class="icon-spinner"></i>
+          {{ isSubmitting ? 'Submitting...' : 'Add Campaign' }}
+        </button>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" *ngIf="isSubmitting">
+        <div class="loading-spinner">
+          <i class="icon-spinner"></i> Submitting campaign...
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+</div>

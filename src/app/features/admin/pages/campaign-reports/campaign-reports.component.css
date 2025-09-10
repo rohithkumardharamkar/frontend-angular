@@ -1,0 +1,42 @@
+/* Custom Modal */
+.custom-modal {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  display:flex; justify-content:center; align-items:center;
+  background: rgba(44,62,80,0.5);
+  backdrop-filter: blur(2px);
+}
+.modal-content {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 900px;
+  width:90%;
+}
+.modal-header {
+  background: #34495e;
+  color: #fff;
+  padding: 1rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.modal-body { padding: 1.5rem; }
+.close-btn {
+  background:none; border:none;
+  color:#fff; font-size:20px; cursor:pointer;
+}
+
+/* Table & Buttons */
+.table-responsive { background: #fff; border: 1px solid #e8ecf1; border-radius: 8px; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  background: #f8f9fb; font-weight: 600; font-size: 13px; text-transform: uppercase; color: #5a6c7d;
+  padding: 1rem 0.75rem; border-bottom: 2px solid #e8ecf1;
+}
+.table td { padding: 1rem 0.75rem; border-bottom: 1px solid #f1f3f4; vertical-align: middle; }
+.table-hover tbody tr:hover { background: #f8fafe; }
+.btn { border-radius: 5px; font-size: 13px; font-weight: 500; padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; }
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 12px; }
+.btn-primary { background: #3498db; color: #fff; }
+.btn-primary:hover { background: #2980b9; transform: translateY(-2px); }
+.btn-danger { background: #e74c3c; color: #fff; }
+.btn-danger:hover { background: #c0392b; transform: translateY(-2px); }

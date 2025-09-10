@@ -1,0 +1,51 @@
+<div class="testimonials-wrapper">
+  <!-- Header -->
+  <div class="header-section">
+    <h2 class="section-title">What our users say</h2>
+  </div>
+
+  <!-- Vertical Testimonial Cards -->
+  <div class="testimonials-container-vertical">
+    <div class="testimonial-card"
+         *ngFor="let testimonial of getVisibleTestimonials(); let i = index"
+         [class.active]="i === 1">
+
+      <!-- Avatar -->
+      <div class="user-avatar">
+        <img [src]="testimonial.image"
+             [alt]="testimonial.name + ' avatar'"
+             class="avatar-image"
+           >
+      </div>
+
+      <!-- Stars -->
+      <div class="rating-stars">
+        <ng-container *ngFor="let star of getStarArray(testimonial.rating)">
+          <span class="star">★</span>
+        </ng-container>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="testimonial-content">
+        <p class="testimonial-text">{{ testimonial.text }}</p>
+        <div class="testimonial-author">
+          <strong>{{ testimonial.name }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Message -->
+
+</div>
+
+
+<!-- Thank You Modal -->
+<div class="thank-you-modal" *ngIf="showThankYouModal">
+  <div class="modal-backdrop" (click)="closeThankYouModal()"></div>
+  <div class="modal-content">
+    <h2>🎉 Thank you for subscribing!</h2>
+    <p>You're now part of the Altrusys community.</p>
+    <button class="close-btn" (click)="closeThankYouModal()">Close</button>
+  </div>
+</div>

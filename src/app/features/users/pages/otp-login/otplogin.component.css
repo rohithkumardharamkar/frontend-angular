@@ -1,0 +1,74 @@
+.register {
+    display: flex;
+    width: 100%;
+    height: 85vh;
+  }
+  
+  .logo {
+    width: 45%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(253, 254, 255);
+  }
+  
+  .logo img {
+    width: 60%;
+    height: auto;
+    object-fit: contain;
+  }
+  .search{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+    width: 600px;
+  }
+  .searchcon
+  {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .searchcon div
+  {
+    display: flex;
+  }
+  button
+  {
+    width: 150px;
+    background-color: #2b6777;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    margin: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+  }
+  button:hover
+  {
+    background-color: #1e4f5c;
+
+  }
+  h1{
+    margin-bottom: 50px;
+  }
+
+.btn {
+  background-color: #2b6777;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+button:hover {
+  background-color: #1e4f5c;
+  transform: translateY(-2px);
+}

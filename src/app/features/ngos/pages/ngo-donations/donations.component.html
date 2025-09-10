@@ -1,0 +1,126 @@
+<div class="donations-container">
+  <div class="header-section">
+    <h2>Your Donations</h2>
+    <div class="filter-section">
+      <label for="sortBy">Sort By:</label>
+      <select id="sortBy" (change)="onSortChange($event)" [(ngModel)]="sortBy">
+        <option value="Latest">Latest</option>
+        <option value="Oldest">Oldest</option>
+        <option value="Amount_High">Amount (High to Low)</option>
+        <option value="Amount_Low">Amount (Low to High)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container" *ngIf="userDonations.length > 0; else noDonations">
+    <table class="donations-table">
+      <thead>
+        <tr>
+          <th>Transaction Id</th>
+          <th>NGO</th>
+          <th>Campaign</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Payment Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let donation of userDonations">
+          <td>
+            <div class="transaction-info">
+              <div class="transaction-id">{{ donation.payments.id }}</div>
+              <div class="transaction-date">{{ formatDate(donation.createdAt || donation.created_time) }}</div>
+            </div>
+          </td>
+          <td>
+            <div class="company-info">
+              <div class="company-logo">
+                <img [src]="donation.ngo.logo || '/assets/default-logo.png'" 
+                     [alt]="donation.ngo.name" 
+                     class="logo-img">
+              </div>
+              <div class="company-details">
+                <div class="company-name">{{ donation.ngo.name }}</div>
+                <div class="company-email">{{ donation.ngo.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ donation.payments.provider || 'Razorpay' }}</td>
+          <td>{{ donation.campaign.category || 'Standard Plan' }}</td>
+          <td class="amount">₹{{ donation.payments.amount }}</td>
+          <td>
+            <span class="payment-method" [ngClass]="'method-' + (donation.payments.mode || 'online').toLowerCase()">
+              {{ donation.payments.mode || 'Online' }}
+            </span>
+          </td>
+          <td>{{ formatDate(donation.createdAt || donation.created_time) }}</td>
+          <td>
+            <span class="payment-status" [ngClass]="getPaymentStatusClass(getPaymentStatus(donation))">
+              {{ getPaymentStatus(donation) }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-view" (click)="viewDetails(donation)">View Details</button>
+         
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No donations -->
+  <ng-template #noDonations>
+    <div class="no-donations">
+      <p>No donations found.</p>
+    </div>
+  </ng-template>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="selectedDonation" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <span class="close-btn" (click)="closeModal()">&times;</span>
+    <h2>Donation Details</h2>
+    <div class="modal-details">
+      <div class="detail-row">
+        <span class="label">Transaction ID:</span>
+        <span class="value">{{ selectedDonation.payments.id }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Amount:</span>
+        <span class="value">₹{{ selectedDonation.payments.amount }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Payment Mode:</span>
+        <span class="value">{{ selectedDonation.payments.mode }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Payment Status:</span>
+        <span class="value status" [ngClass]="getPaymentStatusClass(getPaymentStatus(selectedDonation))">
+          {{ getPaymentStatus(selectedDonation) }}
+        </span>
+      </div>
+      <div class="detail-row">
+        <span class="label">NGO:</span>
+        <span class="value">{{ selectedDonation.ngo.name }} ({{ selectedDonation.ngo.location }})</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Campaign:</span>
+        <span class="value">{{ selectedDonation.campaign.name }} - {{ selectedDonation.campaign.category }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Campaign Location:</span>
+        <span class="value">{{ selectedDonation.campaign.location }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Date:</span>
+        <span class="value">{{ formatDate(selectedDonation.createdAt || selectedDonation.created_time) }}</span>
+      </div>
+    </div>
+  </div>
+</div>

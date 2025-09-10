@@ -1,0 +1,155 @@
+<div class="container">
+  <div class="main-content">
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-images">
+        <div class="hero-image before" *ngIf="campaignData?.campaign_photo">
+          <img [src]="'data:image/jpeg;base64,' + campaignData.campaign_photo" alt="Campaign Photo" id="campaign-photo"/>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <div class="tab" role="tab" [class.active]="activeTab === 'about'" (click)="setActiveTab('about')" tabindex="0">
+          <i class="fas fa-book-open"></i> About
+        </div>
+        <div class="tab" role="tab" [class.active]="activeTab === 'updates'" (click)="setActiveTab('updates')" tabindex="0">
+          <i class="fas fa-bullhorn"></i> Updates
+        </div>
+        <div class="tab" role="tab" [class.active]="activeTab === 'comments'" (click)="setActiveTab('comments')" tabindex="0">
+          <i class="fas fa-comments"></i> Comments
+        </div>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content" role="tabpanel">
+        <section *ngIf="activeTab === 'about'">
+          <h2>About the Campaign</h2>
+          <p>{{ campaignData?.description || 'No description available.' }}</p>
+        </section>
+
+        <section *ngIf="activeTab === 'updates'">
+          <h2>Latest Updates</h2>
+          <p>No updates yet. Stay tuned!</p>
+        </section>
+
+        <section *ngIf="activeTab === 'comments'">
+          <h2>Comments</h2>
+
+          <!-- Comment Input -->
+          <form class="comment-form" (ngSubmit)="postComment()">
+            <textarea [(ngModel)]="newComment" name="comment" placeholder="Write a comment..." rows="3" class="comment-textarea" required></textarea>
+            <button class="comment-btn" type="submit"><i class="fas fa-paper-plane"></i> Comment</button>
+          </form>
+
+          <div class="comment-list" *ngIf="comments.length > 0">
+            <div class="comment" *ngFor="let comment of comments">
+              <div class="comment-user"><i class="fas fa-user-circle"></i> {{ comment.user_name }}</div>
+              <div class="comment-text">{{ comment.comment }}</div>
+            </div>
+          </div>
+          <p *ngIf="!comments?.length" class="no-comments-text">No comments yet. Be the first to comment!</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Campaign details and contributors">
+      <button class="contribute-btn" (click)="onContribute()"><i class="fas fa-heart"></i> CONTRIBUTE NOW</button>
+
+      <div class="stats-section">
+        <div class="amount-raised">{{ formatCurrency(campaignData?.raised_amount) }}</div>
+        <div class="amount-target">raised out of {{ formatCurrency(campaignData?.target_amount) }} goal</div>
+
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="campaignData?.progressPercentage">
+          <div class="progress-fill" [style.width.%]="campaignData?.progressPercentage"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat" title="Number of Supporters">
+            <div class="stat-number">{{ campaignData?.supporters }}</div>
+            <div class="stat-label"><i class="fas fa-users"></i> Supporters</div>
+          </div>
+          <div class="stat" title="Days left to support campaign">
+            <div class="stat-number">{{ campaignData?.days_left }}</div>
+            <div class="stat-label"><i class="far fa-calendar-alt"></i> Days Left</div>
+          </div>
+        </div>
+
+        <!-- NGO Info -->
+        <div class="campaign-info" *ngIf="ngoData">
+          <div class="campaign-row">
+            <div (click)="moveto(campaignData.campaign_id)" class="campaign-avatar" role="button" tabindex="0">{{ ngoData.name }}</div>
+            <div class="campaign-details">
+              <div class="campaign-name">{{ ngoData.name }}</div>
+              <div class="campaign-location"><i class="fas fa-map-marker-alt"></i> {{ ngoData.address }}</div>
+            </div>
+            <button class="contact-btn" (click)="onContact()"><i class="fas fa-envelope"></i> Contact</button>
+            <!-- Report Button -->
+            <button class="report-btn" type="button" (click)="openReportModal()"><i class="fas fa-flag"></i> Report</button>
+          </div>
+        </div>
+
+        <!-- Top Contributors -->
+        <div class="fundraising-team">
+          <div class="contributors-section">
+            <div class="section-title"><i class="fas fa-star"></i> Top Contributors</div>
+            <div class="contributor" *ngFor="let contributor of topDonors">
+              <div class="contributor-avatar" [attr.title]="contributor.user_name">{{ contributor.avatar || (contributor.user_name)[0] }}</div>
+              <div class="contributor-info">
+                <div class="contributor-name">{{ contributor.user_name }}</div>
+                <div class="contributor-title" *ngIf="contributor.title">{{ contributor.title }}</div>
+              </div>
+              <div class="contributor-amount">{{ formatCurrency(contributor.total_donated) }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- REPORT MODAL -->
+<div class="report-modal" [class.show]="showReportModal">
+  <div class="report-modal-content">
+    <span  *ngIf="reportStatus != 'reviewing'" class="close" (click)="closeReportModal()">&times;</span>
+    
+    <!-- Modal Heading -->
+    <h3 *ngIf="reportStatus != 'reviewing'" ><i class="fas fa-flag"></i> Report Campaign</h3>
+
+    <!-- Dynamic Message -->
+   <div *ngIf="reportStatus === 'reviewing'" class="report-message reviewing superhero-message">
+  <i class="fas fa-shield-alt"></i>
+  Hero alert! 🦸 You've already reported this campaign. Our team is on it—thanks for keeping things safe!
+</div>
+
+    <div *ngIf="reportStatus === 'success'" class="report-message success">
+      <i class="fas fa-check-circle"></i>
+      Your report has been submitted successfully. We appreciate your vigilance!
+    </div>
+    <div *ngIf="reportStatus === 'error'" class="report-message error">
+      <i class="fas fa-exclamation-triangle"></i>
+      Oops! Something went wrong. Please try again.
+    </div>
+
+    <!-- Report Form -->
+    <form (ngSubmit)="submitReport()" #reportForm="ngForm" *ngIf="reportStatus === 'idle' || reportStatus === 'submitting'">
+      <label for="report_summary">Describe the issue</label>
+      <textarea id="report_summary" name="report_summary" rows="5" required [(ngModel)]="reportSummary"
+        placeholder="Please describe the issue with this campaign..."></textarea>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="closeReportModal()">Cancel</button>
+        <button type="submit" class="btn-submit" [disabled]="!reportForm.form.valid || reportStatus === 'submitting'">
+          <i class="fas fa-paper-plane"></i> Submit Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Overlay -->
+<div class="report-modal-overlay" *ngIf="showReportModal" (click)="closeReportModal()"></div>
+
+  </div>
+</div>

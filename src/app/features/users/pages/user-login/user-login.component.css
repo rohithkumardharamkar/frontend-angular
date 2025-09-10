@@ -1,0 +1,202 @@
+/* login.component.css */
+
+/* Form Container */
+.login-container {
+  max-width: 100%;
+}
+
+.login {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Input Groups */
+.input-group-text {
+  border-color: #e0e0e0;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.form-control {
+  border-color: #e0e0e0;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-control:focus + .input-group-text,
+.input-group:focus-within .input-group-text {
+  border-color: #0d6efd;
+  background: rgba(13, 110, 253, 0.05);
+}
+
+/* Validation States */
+.form-control.is-valid {
+  border-color: #198754;
+  background-image: none;
+}
+
+.form-control.is-valid:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+}
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+  background-image: none;
+}
+
+.form-control.is-invalid:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.is-valid + .input-group-text {
+  border-color: #198754;
+  background: rgba(25, 135, 84, 0.05);
+}
+
+.is-invalid + .input-group-text {
+  border-color: #dc3545;
+  background: rgba(220, 53, 69, 0.05);
+}
+
+/* Validation Messages */
+.invalid-feedback {
+  font-size: 0.875rem;
+  margin-top: 8px;
+  display: block;
+}
+
+.invalid-feedback small {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.invalid-feedback ul {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.invalid-feedback li {
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+  color: #721c24;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d1eddd 0%, #c3e6cb 100%);
+  color: #155724;
+}
+
+/* Links */
+#links a {
+  color: #6c757d;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+}
+
+#links a:hover {
+  color: #0d6efd;
+  text-decoration: underline !important;
+}
+
+/* Submit Button */
+.btn-primary {
+  background-color: #2b6777;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+   background-color: #1e4f5c;
+  transform: translateY(-2px);
+}
+
+
+
+.btn-primary:disabled {
+  background: #6c757d;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Labels */
+.form-label {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .login {
+    padding: 30px 25px;
+    margin: 20px;
+    border-radius: 12px;
+  }
+  
+  .form-control {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px 15px;
+  }
+  
+  #links {
+    font-size: 0.85rem;
+  }
+  
+  #links a {
+    display: block;
+    margin: 5px 0;
+  }
+  
+  #links span {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .login {
+    padding: 25px 20px;
+  }
+}
+
+/* Loading State */
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Focus Management */
+.form-control:focus,
+.btn:focus {
+  outline: none;
+}
+
+/* Smooth Transitions */
+* {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}

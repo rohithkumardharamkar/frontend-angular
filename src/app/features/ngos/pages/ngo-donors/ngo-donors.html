@@ -1,0 +1,70 @@
+<div class="campaigns-container">
+  <div class="header">
+    <h1>Campaign Transactions</h1>
+  </div>
+
+  <div class="search-section">
+    <h2>Search</h2>
+    <input 
+      type="text" 
+      placeholder="Search Campaigns..." 
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      class="search-input"
+    />
+  </div>
+
+  <div class="campaigns-table">
+    <div class="table-header">
+      <div class="header-cell">Campaign Name</div>
+      <div class="header-cell">NGO Name</div>
+      <div class="header-cell">Target Amount</div>
+      <div class="header-cell">Description</div>
+      <div class="header-cell">Action</div>
+    </div>
+
+    <div class="table-body">
+      <div class="table-row" *ngFor="let campaign of paginatedCampaigns">
+        <div class="table-cell">{{ campaign.campaign_name }}</div>
+        <div class="table-cell">{{ campaign.ngo_name }}</div>
+        <div class="table-cell">₹{{ campaign.target_amount | number }}</div>
+        <div class="table-cell">{{ campaign.description }}</div>
+        <div class="table-cell">
+          <button class="view-details-btn" (click)="viewDetails(campaign)">
+            View Transactions
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagination">
+    <button 
+      class="pagination-btn" 
+      (click)="previousPage()" 
+      [disabled]="currentPage === 1"
+    >
+      Previous
+    </button>
+    
+    <button 
+      class="pagination-number" 
+      *ngFor="let page of visiblePages"
+      [class.active]="page === currentPage"
+      (click)="goToPage(page)"
+    >
+      {{ page }}
+    </button>
+
+    <button 
+      class="pagination-btn" 
+      (click)="nextPage()" 
+      [disabled]="currentPage === totalPages"
+    >
+      Next
+    </button>
+  </div>
+</div>

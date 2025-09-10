@@ -1,0 +1,24 @@
+.no-payments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px; /* Center vertically */
+  border-radius: 8px;
+}
+
+.no-payments-img {
+  width: 80px;
+  height: 80px;
+  opacity: 0.5;
+  margin-bottom: 15px;
+}
+
+.no-payments h4 {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.no-payments p {
+  font-size: 0.95rem;
+}

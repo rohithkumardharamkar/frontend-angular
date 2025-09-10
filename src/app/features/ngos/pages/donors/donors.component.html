@@ -1,0 +1,81 @@
+<div class="container mt-4">
+
+  <!-- Search & Sort -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by donor name..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+      />
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+      <button class="btn btn-sm " (click)="toggleSort()">
+        Sort by Donation Amount
+        <i class="bi" [ngClass]="sortDirection === 'asc' ? 'bi-sort-up' : 'bi-sort-down'"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Loading donors data...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <!-- Donors Table -->
+  <div *ngIf="!loading && !error">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Donor Name</th>
+            <th>Donations Count</th>
+            <th>Total Donated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let donor of paginatedDonors; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{ donor.username }}</td>
+            <td>{{ donor.donation_count }}</td>
+            <td class="fw-bold text-success">{{ formatCurrency(donor.total_donated) }}</td>
+          </tr>
+          <tr *ngIf="paginatedDonors.length === 0">
+            <td colspan="4" class="text-center text-muted">No donors found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <nav *ngIf="totalPages > 1" class="d-flex justify-content-between align-items-center mt-3">
+      <span class="text-muted">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+      <ul class="pagination mb-0">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="previousPage()">Previous</button>
+        </li>
+        <li
+          class="page-item"
+          *ngFor="let page of [].constructor(totalPages); let idx = index"
+          [class.active]="idx + 1 === currentPage"
+        >
+          <button class="page-link" (click)="goToPage(idx + 1)">{{ idx + 1 }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="nextPage()">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

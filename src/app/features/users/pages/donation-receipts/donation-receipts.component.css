@@ -1,0 +1,117 @@
+/* donation-receipt.component.css */
+
+/* Custom styling to complement Bootstrap */
+.card {
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.card-header {
+  border-radius: 15px 15px 0 0 !important;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.input-group-text {
+  border-color: #dee2e6;
+}
+
+
+.btn-success {
+  background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(25, 135, 84, 0.3);
+}
+
+.btn-outline-secondary {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.receipt-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.receipt-item:last-child {
+  border-bottom: none;
+}
+
+.receipt-item label {
+  display: block;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d1eddd 0%, #c3e6cb 100%);
+  border-left: 4px solid #198754;
+}
+
+.bg-light {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
+/* Loading animation enhancement */
+.spinner-border {
+  animation: spinner-border 0.75s linear infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 15px;
+  }
+  
+  .card-body {
+    padding: 30px 20px !important;
+  }
+  
+  .btn-lg {
+    padding: 12px 30px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .btn, .input-group, .alert {
+    display: none !important;
+  }
+  
+  .card {
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
+  
+  .card-header {
+    background: #000 !important;
+    color: #fff !important;
+  }
+}
+
+/* Additional professional touches */
+.card-header h2 {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.receipt-details .card {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+  margin-top: 8px;
+}

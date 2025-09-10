@@ -1,0 +1,64 @@
+<form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+  <h4>Support a Cause That Matters</h4>
+
+  <!-- Preset Buttons -->
+  <div class="preset-buttons">
+    <button type="button" (click)="setAmount(500)">₹500</button>
+    <button type="button" (click)="setAmount(100)">₹100</button>
+    <button type="button" (click)="setAmount(50)">₹50</button>
+    <button type="button" (click)="setAmount(10)">₹10</button>
+  </div>
+
+  <!-- Custom Amount -->
+  <div>
+    <input type="text" formControlName="amount" placeholder="Enter Amount" />
+    <div class="error" *ngIf="paymentForm.get('amount')?.touched && paymentForm.get('amount')?.invalid">
+      <span *ngIf="paymentForm.get('amount')?.errors?.['required']">Amount is required</span>
+      <span *ngIf="paymentForm.get('amount')?.errors?.['pattern']">Enter a valid amount</span>
+    </div>
+  </div>
+
+  <!-- Payment Type -->
+  <div>
+    <label for="paymentType">Payment Type</label>
+    <select id="paymentType" formControlName="paymentType">
+      <option value="" disabled selected>Select Payment Type</option>
+      <option value="UPI">UPI</option>
+      <option value="Cash">Cash</option>
+      <option value="Cheques">Cheques</option>
+    </select>
+    <div class="error" *ngIf="paymentForm.get('paymentType')?.touched && paymentForm.get('paymentType')?.invalid">
+      <span>Select a payment type</span>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="paymentForm.invalid">Next</button>
+</form>
+
+<!-- MODALS -->
+<div class="modal-overlay" *ngIf="confirmationModal || contributionModal || thankYouModal">
+  <!-- Confirmation Modal -->
+  <div class="modal" *ngIf="confirmationModal">
+    <span class="close-btn" (click)="closeModals()">×</span>
+    <h3>Confirm Payment</h3>
+    <p><strong>Amount:</strong> ₹{{ paymentForm.value.amount }}</p>
+    <p><strong>Payment Type:</strong> {{ paymentForm.value.paymentType }}</p>
+    <button (click)="proceedToContribution()">Yes</button>
+    <button (click)="closeModals()">No</button>
+  </div>
+
+  <!-- Contribution Modal -->
+  <div class="modal" *ngIf="contributionModal">
+    <span class="close-btn" (click)="closeModals()">×</span>
+    <h3>Final Step</h3>
+    <p>You are about to contribute ₹{{ paymentForm.value.amount }} via {{ paymentForm.value.paymentType }}</p>
+    <button (click)="confirmContribution()">Contribute</button>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div class="modal" *ngIf="thankYouModal">
+    <span class="close-btn" (click)="closeModals()">×</span>
+    <h2>🎉 Thank You!</h2>
+    <p>Thank you for your contribution!<br>Your support means a lot to us. 🙏</p>
+  </div>
+</div>

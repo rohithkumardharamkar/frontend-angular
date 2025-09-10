@@ -1,0 +1,52 @@
+<div class="container my-4">
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Loading documents...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="text-danger text-center my-4">
+    {{ error }}
+  </div>
+
+  <!-- Documents Table -->
+  <div *ngIf="!loading && documents.length > 0" class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Document Name</th>
+          <th>Type</th>
+          <th>Uploaded At</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of documents; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ doc.filename || ('Document ' + doc.document_name) }}</td>
+          <td>{{ doc.file_type }}</td>
+          <td>{{ doc.created_at }}</td>
+          <td [ngClass]="{'text-success': doc.verified, 'text-danger': !doc.verified}">
+            {{ doc.verified ? 'Verified' : 'Pending' }}
+          </td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" (click)="viewDocument(doc)">View</button>
+            <button class="btn btn-sm btn-secondary me-2" (click)="downloadDocument(doc)">Download</button>
+            <button class="btn btn-sm btn-success" (click)="verifyDocument(doc)" [disabled]="doc.verified">
+              Verify
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No Documents -->
+  <div *ngIf="!loading && documents.length === 0" class="text-center text-muted my-4">
+    No documents found for this NGO.
+  </div>
+</div>

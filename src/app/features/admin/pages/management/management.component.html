@@ -1,0 +1,9 @@
+<!-- Submenu only for management children -->
+<div class="management-menu">
+  <a [routerLink]="['users']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Users</a>
+  <a [routerLink]="['ngos']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">NGOs</a>
+  <a [routerLink]="['campaigns']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Campaigns</a>
+</div>
+
+<!-- Nested management children render here -->
+<router-outlet></router-outlet>

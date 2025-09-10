@@ -1,0 +1,83 @@
+<!-- ========== MAIN NAVIGATION BAR ========== -->
+<nav id="nav2" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
+  <div class="container-fluid">
+    <!-- Brand logo linking to homepage -->
+    <a class="navbar-brand d-flex align-items-center" [routerLink]="['/']">
+      <img src="logo.png" alt="Altrusys Logo" class="logo-img" />
+    </a>
+
+    <!-- Hamburger menu button for mobile view -->
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" [class.active]="menuOpen">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible navigation links container -->
+    <div class="collapse navbar-collapse" [class.show]="menuOpen">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Navigation link to About page -->
+        <li class="nav-item">
+          <a class="nav-link" *ngIf="role=='user' || user_data==undefined"
+             [routerLink]="['/about']" routerLinkActive="active" (click)="closeMenu()">Who we are</a>
+        </li>
+
+        <!-- Navigation link to Mission page -->
+        <li class="nav-item">
+          <a class="nav-link" *ngIf="user_data=='user' || user_data==undefined"
+             [routerLink]="['/mission']" routerLinkActive="active" (click)="closeMenu()">What we do</a>
+        </li>
+
+        <!-- Navigation link to Campaigns page -->
+        <li class="nav-item">
+          <a class="nav-link" *ngIf="user_data=='user' || user_data==undefined"
+             [routerLink]="['/campaigns']" routerLinkActive="active" (click)="closeMenu()">Charitable Drives</a>
+        </li>
+
+        <!-- Navigation link to Beneficiaries page -->
+        <li class="nav-item">
+          <a class="nav-link" *ngIf="user_data=='user' || user_data==undefined"
+             [routerLink]="['/beneficiaries']" routerLinkActive="active" (click)="closeMenu()">Altrusys Impact</a>
+        </li>
+
+        <!-- Login button displayed when user is not logged in -->
+        <li class="nav-item ms-4" *ngIf="!user_data">
+          <a [routerLink]="['auth/login']">
+            <button class="cta-button btn btn-primary ms-3">Login</button>
+          </a>
+        </li>
+
+        <!-- User avatar dropdown displayed when user is logged in -->
+        <li class="nav-item dropdown ms-3" *ngIf="user_data" #dropdownRef>
+         <a class="nav-link dropdown-toggle d-flex align-items-center"
+   (click)="toggleUserProfileDropdown()" 
+   *ngIf="role !== 'admin' && role !== 'ngo_admin'">
+  <img *ngIf="!userPhoto" src="admin.png" alt="User Avatar" class="rounded-circle user-avatar" />
+  <img *ngIf="userPhoto" [src]="'data:image/png;base64,' + userPhoto"
+       alt="User Avatar" class="rounded-circle user-avatar" />
+</a>
+
+
+          <!-- Dropdown menu for user profile options -->
+          <div class="dropdown-menu dropdown-menu-end user-dropdown"
+               [class.show]="userProfileDropdownOpen">
+            <div class="menu-section mt-3">
+              <!-- Display user name -->
+              <div *ngIf="user_data=='user'" class="menu-item border-bottom">
+                <h6>{{ u_data?.user_name || 'Rohith' }}</h6>
+              </div>
+
+              <!-- Profile Menu Options -->
+              <div class="menu-item border-bottom" (click)="navigateToProfile()">View Profile</div>
+              <div class="menu-item border-bottom" *ngIf="user_data=='user'" (click)="navigateToContributions()">My Contributions</div>
+
+              <!-- Logout option -->
+              <div class="menu-item logout-item" (click)="logout()">Logout</div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Overlay for mobile menu -->
+<div *ngIf="menuOpen" class="mobile-overlay" (click)="closeMenu()"></div>

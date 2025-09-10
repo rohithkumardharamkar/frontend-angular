@@ -1,0 +1,127 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <form id="login-form" class="login" (ngSubmit)="onLogin()" [formGroup]="loginform" novalidate>
+    
+    <!-- Email Field -->
+    <div class="mb-4">
+      <label for="user_email" class="form-label fw-semibold text-muted">Email Address</label>
+      <div class="input-group">
+        <span class="input-group-text bg-light border-end-0">
+          <i class="fas fa-envelope text-muted"></i>
+        </span>
+        <input
+          id="user_email"
+          type="email"
+          class="form-control border-start-0 py-2"
+          [class.is-invalid]="f['user_email'].touched && f['user_email'].errors"
+          [class.is-valid]="f['user_email'].touched && !f['user_email'].errors"
+          placeholder="Enter your email address"
+          formControlName="user_email"
+          autocomplete="email"
+        >
+      </div>
+      
+      <!-- Email Validation -->
+      <div class="invalid-feedback d-block" *ngIf="f['user_email'].touched && f['user_email'].errors">
+        <small *ngIf="f['user_email'].errors['required']">
+          <i class="fas fa-exclamation-circle me-1"></i>
+          Email is required
+        </small>
+        <small *ngIf="f['user_email'].errors['email'] || f['user_email'].errors['pattern']">
+          <i class="fas fa-exclamation-circle me-1"></i>
+          Please enter a valid email address
+        </small>
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="mb-4">
+      <label for="user_password" class="form-label fw-semibold text-muted">Password</label>
+      <div class="input-group">
+        <span class="input-group-text bg-light border-end-0">
+          <i class="fas fa-lock text-muted"></i>
+        </span>
+        <input
+          type="password"
+          id="user_password"
+          class="form-control border-start-0 py-2"
+          [class.is-invalid]="f['user_password'].touched && f['user_password'].errors"
+          [class.is-valid]="f['user_password'].touched && !f['user_password'].errors"
+          placeholder="Enter your password"
+          formControlName="user_password"
+          autocomplete="current-password"
+        >
+      </div>
+      
+      <!-- Password Validation -->
+      <div class="invalid-feedback d-block" *ngIf="f['user_password'].touched && f['user_password'].errors">
+        <small *ngIf="f['user_password'].errors['required']">
+          <i class="fas fa-exclamation-circle me-1"></i>
+          Password is required
+        </small>
+        <small *ngIf="f['user_password'].errors['minlength']">
+          <i class="fas fa-exclamation-circle me-1"></i>
+          Password must be at least 8 characters long
+        </small>
+        <div *ngIf="f['user_password'].errors['pattern']" class="mt-2">
+          <small class="d-block mb-1">
+            <i class="fas fa-exclamation-circle me-1"></i>
+            Password must contain:
+          </small>
+          <ul class="list-unstyled ms-3 small text-danger">
+            <li><i class="fas fa-check-circle text-muted me-1"></i>At least one uppercase letter</li>
+            <li><i class="fas fa-check-circle text-muted me-1"></i>At least one lowercase letter</li>
+            <li><i class="fas fa-check-circle text-muted me-1"></i>At least one number</li>
+            <li><i class="fas fa-check-circle text-muted me-1"></i>At least one special character ($!%*?&)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backend Messages -->
+    <div class="mb-4" *ngIf="error || message">
+      <div class="alert alert-danger border-0 py-2" *ngIf="error" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <small>{{ error }}</small>
+      </div>
+      <div class="alert alert-success border-0 py-2" *ngIf="message" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        <small>{{ message }}</small>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div id="links" class="mb-4 text-center">
+ 
+      <span class="text-muted"></span>
+      <a 
+        id="otp-login-link" 
+        [routerLink]="['/auth/otplogin']" 
+        class="text-decoration-none text-muted small fw-medium ms-3"
+      >
+        <i class="fas fa-mobile-alt me-1"></i>
+        Login with OTP
+      </a>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-grid">
+      <button 
+        id="login-button" 
+        type="submit" 
+        class="btn btn-primary  fw-semibold"
+        [disabled]="loginform.invalid "
+      >
+        <span>
+          <i class="fas fa-sign-in-alt "></i>
+          Login
+        </span>
+        <!-- <span >
+          <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+          Signing in...
+        </span> -->
+      </button>
+    </div>
+
+  </form>
+</div>

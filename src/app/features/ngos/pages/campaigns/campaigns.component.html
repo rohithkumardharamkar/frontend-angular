@@ -1,0 +1,401 @@
+<!-- campaigns.component.html -->
+ <div class="spinner-overlay" *ngIf="isLoading">
+  <div class="spinner"></div>
+</div>
+<div class="bg-light min-vh-100">
+  <!-- Header Section -->
+  <div class="py-4 mb-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="mb-1 fw-semibold ">Campaign Management
+          </h2>
+          <p class="mb-0 opacity-75">Manage and track your fundraising campaigns</p>
+        </div>
+        <div class="col-lg-4 mt-3 mt-lg-0">
+          <div class="d-flex gap-2 justify-content-lg-end">
+            <a [routerLink]="['/ngos/addcampaign']" class="btn" id="a">
+              <i class="fas fa-plus me-2" style="color: white;"></i>Add Campaign
+            </a>
+            <a [routerLink]="['/ngos/media']" class="btn  " id="a">
+              <i class="fas fa-images me-2" style="color: white;"></i>Add Media
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-5">
+    <!-- Search & Filter Section -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-lg-4 col-md-6">
+            <div class="position-relative">
+              <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+              <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()" class="form-control ps-5"
+                placeholder="Search campaigns..." />
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <select [(ngModel)]="searchLocation" (change)="onLocationChange()" class="form-select">
+              <option value="">All Locations</option>
+              <option *ngFor="let location of locationOptions" [value]="location">{{ location }}</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <select [(ngModel)]="searchCategory" (change)="onCategoryChange()" class="form-select">
+              <option value="">All Categories</option>
+              <option *ngFor="let cat of categoryOptions" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <!-- <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="fas fa-times me-1"></i>Clear
+            </button> -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- No Campaigns State -->
+    <div *ngIf="campaigns.length === 0" class="text-center py-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body py-5">
+          <div class="mb-4">
+            <i class="fas fa-search display-1 text-muted opacity-50"></i>
+          </div>
+          <h5 class="card-title text-muted mb-3">No campaigns found</h5>
+          <p class="card-text text-muted mb-4">Try adjusting your search criteria or create a new campaign</p>
+          <a [routerLink]="['/ngos/addcampaign']" class="btn" id="create">
+            <i class="fas fa-plus me-2"></i>Create New Campaign
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign Cards -->
+    <div class="row g-4" *ngIf="campaigns.length > 0">
+      <div class="col-xl-4 col-lg-6" *ngFor="let c of campaigns">
+        <div class="card h-55 border-0 shadow-sm card-hover position-relative" (click)="openDetails(c)">
+
+          <!-- Urgency Badge -->
+          <span class="badge bg-danger position-absolute top-0 start-0 m-3 z-3" *ngIf="c.campaign.campaign_urgency">
+            <i class="fas fa-exclamation-triangle me-1"></i>Urgent
+          </span>
+
+          <!-- Dropdown Menu -->
+          <div class="position-absolute top-0 end-0 m-2 z-3">
+            <div class="dropdown">
+              <button class="btn t btn-sm p-2" type="button" (click)="toggleDropdown($event, c)"
+                style="width: 36px; height: 36px;">
+                <i class="fas fa-ellipsis-v"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0" [class.show]="c.dropdownOpen">
+                <li>
+                  <a class="dropdown-item py-2" href="#"
+                    (click)="$event.preventDefault(); $event.stopPropagation(); openEditCampaignModal(c)">
+                    <i class="fas fa-edit me-2 text-primary"></i>Edit Campaign
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="#"
+                    (click)="$event.preventDefault(); $event.stopPropagation(); goToAddBeneficiary(c.campaign.campaign_id)">
+                    <i class="fas fa-users me-2 text-info"></i>Add Beneficiary
+                  </a>
+                </li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li>
+                  <a class="dropdown-item py-2 text-danger" href="#"
+                    (click)="$event.preventDefault(); $event.stopPropagation(); confirmDelete(c.campaign.campaign_id)">
+                    <i class="fas fa-trash me-2"></i>Delete Campaign
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Campaign Image -->
+          <div class="campaign-img-wrapper">
+            <img
+              [src]="c.campaign.campaign_photo ? 'data:image/png;base64,' + c.campaign.campaign_photo : 'assets/default.jpg'"
+              class="card-img-top campaign-img" [alt]="c.campaign.campaign_name" />
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body d-flex flex-column">
+            <!-- Campaign Title -->
+            <h6 class="card-title  fw-bold mb-3 lh-sm">{{ c.campaign.campaign_name }}</h6>
+
+            <!-- Location and Category -->
+            <div class="mb-3">
+              <span class="badge bg-light text-dark border me-2">
+                <i class="fas fa-map-marker-alt me-1"></i>{{ c.campaign.location || 'N/A' }}
+              </span>
+              <span class="badge bg-light text-dark border me-2">
+                <i class="fas fa-tag me-1"></i>{{ c.campaign.category || 'N/A' }}
+              </span>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold text-success fs-6">
+                  ₹{{ (c.campaign.raised_amount || 0) | number:'1.0-0' }}
+                </span>
+                <small class="text-muted">{{ getProgress(c) }}%</small>
+              </div>
+              <div class="progress mb-2" style="height: 8px;">
+                <div class="progress-bar bg-success progress-bar-striped" [style.width.%]="getProgress(c)"
+                  role="progressbar"></div>
+              </div>
+              <small class="text-muted">
+                Goal: ₹{{ c.campaign.target_amount | number:'1.0-0' }}
+              </small>
+            </div>
+
+            <!-- Days Left -->
+            <div class="mb-3" *ngIf="c.campaign.days_left">
+              <small class="text-muted">
+                <i class="fas fa-calendar-alt me-1"></i>
+                {{ c.campaign.days_left }} days remaining
+              </small>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-auto">
+              <div class="d-grid gap-2 d-md-flex">
+                <button class="btn btn-outline-primary btn-sm flex-fill" id
+                  (click)="goToDonationView(c.campaign.campaign_id, $event)">
+                  <i class="fas fa-donate me-1"></i>Donations
+                </button>
+                <button class="btn btn-outline-secondary btn-sm flex-fill"
+                  (click)="goToAddBeneficiary(c.campaign.campaign_id, $event)">
+                  <i class="fas fa-users me-1"></i>Beneficiaries
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+   <nav class="pagination-container" aria-label="Campaign pagination" *ngIf="totalPages > 1">
+  <ul class="pagination-list">
+    <li>
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 1" 
+        (click)="prevPage()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+    </li>
+
+    <li class="pagination-info">
+      Page {{ currentPage }} of {{ totalPages }}
+    </li>
+
+    <li>
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === totalPages" 
+        (click)="nextPage()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+  </div>
+</div>
+
+<!-- Campaign Details Modal -->
+<div class="modal fade" [class.show]="showDetailsModal" [style.display]="showDetailsModal ? 'block' : 'none'"
+  tabindex="-1" *ngIf="showDetailsModal" (click)="closeModals()">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" (click)="$event.stopPropagation()">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header  border-bottom">
+        <h5 class="modal-title ">
+          Campaign Details
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModals()"></button>
+      </div>
+
+      <div class="modal-body p-0" *ngIf="selectedCampaign">
+        <!-- Campaign Image -->
+        <div class="position-relative">
+          <img
+            [src]="selectedCampaign.campaign.campaign_photo ? 'data:image/png;base64,' + selectedCampaign.campaign.campaign_photo : 'assets/default.jpg'"
+            class="w-100" style="height: 200px; object-fit: cover;" [alt]="selectedCampaign.campaign.campaign_name" />
+          <div class="position-absolute top-0 end-0 m-3" *ngIf="selectedCampaign.campaign.campaign_urgency">
+            <span class="badge bg-danger fs-6">
+              <i class="fas fa-exclamation-triangle me-1"></i>Urgent
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <h5 class="fw-semibold mb-2" style="color: #2b6777;">{{ selectedCampaign.campaign.campaign_name }}</h5>
+
+          <p class="text-muted mb-4 lh-base">
+            {{ selectedCampaign.campaign.campaign_description || 'No description provided' }}
+          </p>
+
+          <!-- Campaign Info Grid -->
+          <div class="row g-3 mb-2">
+         
+   
+            <div class="col-md-4">
+              <div class="card card-light-primary border-0 h-20">
+                <div class="card-body">
+                  <h6 class="card-subtitle mb-2 opacity-75">
+                    <i class="fas fa-bullseye me-2"></i>Target
+                  </h6>
+                  <p class="card-text fw-bold fs-5">₹{{ selectedCampaign.campaign.target_amount | number:'1.0-0' }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card card-light-success border-0 h-100">
+                <div class="card-body">
+                  <h6 class="card-subtitle mb-2 opacity-75">
+                    <i class="fas fa-chart-line me-2"></i>Raised
+                  </h6>
+                  <p class="card-text fw-bold fs-5">₹{{ (selectedCampaign.campaign.raised_amount || 0) | number:'1.0-0'
+                    }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4" *ngIf="selectedCampaign.campaign.days_left">
+              <div class="card card-light-warning border-0 h-70">
+                <div class="card-body">
+                  <h6 class="card-subtitle mb-2 opacity-75">
+                    <i class="fas fa-calendar-alt me-2"></i>Days Left
+                  </h6>
+                  <p class="card-text fw-bold fs-5">{{ selectedCampaign.campaign.days_left }}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold">Funding Progress</span>
+              <span class="badge bg-success fs-6">{{ getProgress(selectedCampaign) }}%</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                [style.width.%]="getProgress(selectedCampaign)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Campaign Modal -->
+<div class="modal fade" [class.show]="showEditModal" [style.display]="showEditModal ? 'block' : 'none'" tabindex="-1"
+  *ngIf="showEditModal" (click)="closeModals()">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" (click)="$event.stopPropagation()">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header text-black">
+        <h5 class="modal-title fw-semibold">
+          <i class="fas fa-edit me-2"></i>Edit Campaign
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModals()"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+             Campaign Name
+              </label>
+              <input type="text" class="form-control" [(ngModel)]="editForm.campaign_name" name="campaign_name"
+                required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+              Target Amount (₹)
+              </label>
+              <input type="text" class="form-control" [(ngModel)]="editForm.target_amount" name="target_amount"
+                min="0" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+               Location
+              </label>
+              <input type="text" class="form-control" [(ngModel)]="editForm.location" name="campaign_location" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+               Category
+              </label>
+              <select class="form-select" [(ngModel)]="editForm.category" name="campaign_category">
+                <option value="">Select Category</option>
+                <option *ngFor="let c of categoryOptions" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+          Description
+              </label>
+              <textarea class="form-control" [(ngModel)]="editForm.campaign_description" name="campaign_description"
+                rows="4" placeholder="Describe your campaign purpose and goals..."></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+                Campaign Date
+              </label>
+              <input type="date" class="form-control" [(ngModel)]="editForm.campaign_date" name="campaign_date" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">
+              Mark as Urgent
+              </label>
+              <select class="form-select" [(ngModel)]="editForm.campaign_urgency" name="campaign_urgency">
+                <option [value]="false">No</option>
+                <option [value]="true">Yes</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                Campaign Photo
+              </label>
+              <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*" />
+              <div class="mt-3" *ngIf="selectedFilePreview">
+                <img [src]="selectedFilePreview" class="img-thumbnail" style="max-width: 200px; max-height: 150px;"
+                  alt="Preview" />
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer border-top bg-light">
+        <button type="button" class="btn btn-secondary" (click)="closeModals()">
+          <i class="fas fa-times me-2" style="color: white;"></i>Cancel
+        </button>
+        <button type="button" class="btn btn-success" (click)="submitEdit()" [disabled]="!editForm.campaign_name">
+          <i class="fas fa-save me-2" style="color: white;"></i>Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade" [class.show]="showDetailsModal || showEditModal"
+  *ngIf="showDetailsModal || showEditModal"></div>

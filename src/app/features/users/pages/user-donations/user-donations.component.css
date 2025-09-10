@@ -1,0 +1,192 @@
+.donations-container {
+  padding: 30px; /* increased from 20px */
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40px; /* increased from 30px */
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2b6777;
+  margin-bottom: 10px; /* added spacing below title */
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px; /* added spacing below subtitle */
+}
+
+.stats-cards {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px; /* increased from 30px */
+  flex-wrap: wrap;
+}
+
+.stats-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 25px; /* increased from 20px */
+  width: 220px;
+  text-align: center;
+  margin-bottom: 25px; /* increased from 15px */
+  transition: transform 0.2s;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+}
+
+.stats-icon {
+  font-size: 32px; /* slightly bigger */
+  color: #2b6777;
+  margin-bottom: 15px; /* increased from 10px */
+}
+
+.stats-value {
+  font-size: 24px; /* slightly bigger */
+  font-weight: bold;
+}
+
+.stats-label {
+  color: #666;
+  font-size: 14px;
+}
+
+.state-message {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin: 40px 0; /* increased from 30px */
+}
+
+.state-message.error {
+  color: red;
+}
+
+.state-message.empty {
+  color: #888;
+}
+
+.donations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px; /* increased from 20px */
+}
+
+.donation-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 20px; /* increased from 15px */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.donation-card:hover {
+  transform: translateY(-3px);
+}
+
+.donation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 15px; /* increased from 10px */
+}
+
+.donation-body {
+  font-size: 14px;
+  color: #555;
+}
+
+.meta span {
+  display: block;
+  margin-top: 8px; /* increased from 5px */
+}
+
+.modal-overlay {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.donation-modal {
+  background: #fff;
+  padding: 35px; /* increased from 25px */
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px; /* increased from 15px */
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 26px; /* slightly bigger */
+  cursor: pointer;
+}
+
+.modal-content p {
+  margin: 10px 0; /* increased from 8px */
+}
+.stats-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* increased from 0 3px 8px rgba(0,0,0,0.1) */
+  padding: 25px;
+  width: 220px;
+  text-align: center;
+  margin-bottom: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* stronger on hover */
+}
+
+.donation-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.30); /* increased from 0 2px 6px */
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.donation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0,0,0,0.2); /* stronger on hover */
+}
+
+.donation-modal {
+  background: #fff;
+  padding: 35px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* increased from default */
+}

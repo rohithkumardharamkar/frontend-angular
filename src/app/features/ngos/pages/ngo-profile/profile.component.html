@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <div class="profile-card">
+    <form [formGroup]="ngoProfileForm" (ngSubmit)="onSubmit()" class="profile-form">
+
+      <!-- Loader -->
+      <div *ngIf="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading NGO details...</p>
+      </div>
+
+      <!-- Organization Info -->
+      <div class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">Organization Information</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="form-grid">
+          <!-- NGO Name -->
+          <div class="form-group">
+            <label for="ngo_name">Organization Name <span class="required">*</span></label>
+            <input id="ngo_name" type="text" formControlName="ngo_name" 
+                   placeholder="Enter NGO name" 
+                   [readonly]="!isEditing" 
+                   [class.error]="hasError('ngo_name')" />
+            <div class="error-message" *ngIf="hasError('ngo_name')">{{ getErrorMessage('ngo_name') }}</div>
+          </div>
+
+          <!-- State -->
+          <div class="form-group">
+            <label for="ngo_location">State <span class="required">*</span></label>
+            <select id="ngo_location" formControlName="ngo_location" [disabled]="!isEditing" [class.error]="hasError('ngo_location')">
+              <option value="">Select State</option>
+              <option *ngFor="let state of indianStates" [value]="state">{{ state }}</option>
+            </select>
+            <div class="error-message" *ngIf="hasError('ngo_location')">{{ getErrorMessage('ngo_location') }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission -->
+      <div class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">Mission Statement</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="form-group full-width">
+          <label for="ngo_mission">Mission <span class="required">*</span></label>
+          <textarea id="ngo_mission" formControlName="ngo_mission" rows="4" 
+                    placeholder="Describe your mission" 
+                    [readonly]="!isEditing" 
+                    [class.error]="hasError('ngo_mission')"></textarea>
+          <div class="error-message" *ngIf="hasError('ngo_mission')">{{ getErrorMessage('ngo_mission') }}</div>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="form-section">
+        <label>NGO Logo</label>
+        <div class="photo-preview" *ngIf="photoPreview">
+          <div class="image-wrapper">
+            <img [src]="photoPreview" alt="NGO Logo" class="preview-image" />
+            <button type="button" class="remove-photo-btn" (click)="removePhoto()" aria-label="Remove photo" *ngIf="isEditing">✕</button>
+          </div>
+        </div>
+        <div class="file-upload-area" *ngIf="!photoPreview && isEditing">
+          <input #fileInput id="ngo_photo" type="file" (change)="onFileSelected($event)" accept="image/*" />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="!isEditing">Reset</button>
+        <button type="button" class="btn btn-warning" *ngIf="!isEditing" (click)="enableEdit()">Edit</button>
+        <button type="submit" class="btn btn-primary" *ngIf="isEditing">
+          {{ loading ? 'Updating...' : 'Save Changes' }}
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+      <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,214 @@
+.ngo {
+  display: flex;
+  height: 85vh;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.con1 {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  height: 85vh;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.content {
+  padding: 24px;
+  background-color: #ffffff;
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #28629b;
+}
+
+.ngo-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 2px solid rgb(66, 133, 133);
+  transition: all 0.2s ease;
+}
+
+.ngo-logo:hover {
+  width: 81px;
+  height: 81px;
+  cursor: pointer;
+}
+
+.ngo-name {
+  font-size: 16px;
+  color: #2b6777;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.verified-name-badge {
+  color: #1da1f2; /* Twitter blue style */
+  font-size: 1rem;
+}
+
+/* Sidebar Menu */
+nav {
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: sticky;
+}
+
+nav a {
+  display: block;
+  padding: 12px 24px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+nav a:hover {
+  background: #f8f9fa;
+  color: #2b6777;
+  border-left-color: #2b6777;
+}
+
+nav a.active,
+nav a.router-link-active {
+  background: #e8f5f0;
+  color: #2b6777;
+  border-left-color: #2b6777;
+  font-weight: 600;
+}
+
+nav a:first-child {
+  color: #2b6777;
+  font-weight: 600;
+}
+
+/* Logout Button */
+.logout-btn {
+  margin: 24px;
+  padding: 10px 20px;
+  background-color: #2b6777;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.logout-btn i {
+  font-size: 16px;
+}
+
+.logout-btn:hover {
+  background-color: #1e4f5c;
+  transform: translateY(-1px);
+}
+
+.logout-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.4);
+}
+
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-profile {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 32px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-photo {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #2b6777;
+  margin-bottom: 16px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Loading/Error */
+.loading,
+.error {
+  padding: 24px;
+  font-size: 16px;
+  text-align: center;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ngo { flex-direction: column; }
+  .con1 { width: 100%; border-right: none; border-bottom: 1px solid #e9ecef; height: auto; }
+  .content { margin-left: 0; padding: 16px; }
+  .logout-btn { width: calc(100% - 48px); margin: 16px auto; display: block; }
+}
+.spinner {
+  border: 6px solid #f3f3f3; /* Light grey */
+  border-top: 6px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto; /* Center */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 15px;
+}

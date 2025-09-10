@@ -1,0 +1,130 @@
+<div class="dashboard-container">
+  <div class="profile-card">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+
+      <!-- Personal Info Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">Personal Information</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="form-grid">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="user_name">Full Name <span class="required">*</span></label>
+            <input id="user_name" type="text" formControlName="user_name" placeholder="Enter full name"
+              [readonly]="!isEditing" [class.error]="hasError('user_name')" />
+            <div class="error-message" *ngIf="hasError('user_name')">{{ getErrorMessage('user_name') }}</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="user_email">Email <span class="required">*</span></label>
+            <input id="user_email" type="email" readonly formControlName="user_email"
+              placeholder="Enter email" [class.error]="hasError('user_email')" />
+            <div class="error-message" *ngIf="hasError('user_email')">{{ getErrorMessage('user_email') }}</div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label for="user_mobile">Mobile Number <span class="required">*</span></label>
+            <input id="user_mobile" type="text" formControlName="user_mobile" placeholder="Enter mobile number"
+              [readonly]="!isEditing" [class.error]="hasError('user_mobile')" />
+            <div class="error-message" *ngIf="hasError('user_mobile')">{{ getErrorMessage('user_mobile') }}</div>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label for="user_gender">Gender <span class="required">*</span></label>
+            <select id="user_gender" formControlName="user_gender" [disabled]="!isEditing" [class.error]="hasError('user_gender')">
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <div class="error-message" *ngIf="hasError('user_gender')">{{ getErrorMessage('user_gender') }}</div>
+          </div>
+
+          <!-- DOB -->
+          <div class="form-group">
+            <label for="user_dob">Date of Birth <span class="required">*</span></label>
+            <input id="user_dob" type="date" formControlName="user_dob" [readonly]="!isEditing" [class.error]="hasError('user_dob')" />
+            <div class="error-message" *ngIf="hasError('user_dob')">{{ getErrorMessage('user_dob') }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Address Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">Address Information</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="user_address">Address</label>
+            <textarea id="user_address" formControlName="user_address" rows="3" placeholder="Enter address"
+              [readonly]="!isEditing" [class.error]="hasError('user_address')"></textarea>
+            <div class="error-message" *ngIf="hasError('user_address')">{{ getErrorMessage('user_address') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="user_city">City</label>
+            <input id="user_city" type="text" formControlName="user_city" placeholder="City"
+              [readonly]="!isEditing" [class.error]="hasError('user_city')" />
+            <div class="error-message" *ngIf="hasError('user_city')">{{ getErrorMessage('user_city') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="user_state">State</label>
+            <input id="user_state" type="text" formControlName="user_state" placeholder="State"
+              [readonly]="!isEditing" [class.error]="hasError('user_state')" />
+            <div class="error-message" *ngIf="hasError('user_state')">{{ getErrorMessage('user_state') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="user_zip">ZIP Code</label>
+            <input id="user_zip" type="text" formControlName="user_zip" placeholder="ZIP Code"
+              [readonly]="!isEditing" [class.error]="hasError('user_zip')" />
+            <div class="error-message" *ngIf="hasError('user_zip')">{{ getErrorMessage('user_zip') }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="user_country">Country</label>
+            <input id="user_country" type="text" formControlName="user_country" placeholder="Country"
+              [readonly]="!isEditing" [class.error]="hasError('user_country')" />
+            <div class="error-message" *ngIf="hasError('user_country')">{{ getErrorMessage('user_country') }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Photo Section -->
+      <div class="form-section">
+        <div class="form-group">
+          <label for="photoUpload">Profile Photo <span class="required">*</span></label>
+          <div class="photo-preview" *ngIf="previewUrl">
+            <img [src]="previewUrl" alt="Profile Photo" class="preview-image" />
+            <button type="button" class="remove-photo" (click)="removePhoto()" *ngIf="isEditing"><i class="icon-close"></i></button>
+          </div>
+          <div class="file-upload-area" *ngIf="!previewUrl && isEditing">
+            <input id="photoUpload" type="file" (change)="onFileChange($event)" accept="image/*" />
+            <label for="photoUpload"><i class="icon-upload"></i> Choose Image (PNG, JPG up to 5MB)</label>
+          </div>
+          <div class="error-message" *ngIf="photoError">{{ photoError }}</div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="!isEditing">Cancel</button>
+        <button type="button" class="btn btn-warning" *ngIf="!isEditing" (click)="enableEdit()">Edit</button>
+        <button type="submit" class="btn btn-primary" *ngIf="isEditing"
+          [disabled]="profileForm.invalid || isPhotoMissing() || loading">
+          {{ loading ? 'Updating...' : 'Save Changes' }}
+        </button>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+      <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </form>
+  </div>
+</div>

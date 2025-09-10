@@ -1,0 +1,16 @@
+.card {
+  border-width: 2px;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease-in-out;
+}
+.card:hover {
+  transform: scale(1.03);
+}
+.card h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.card h3 {
+  font-weight: 700;
+  font-size: 1.6rem;
+}

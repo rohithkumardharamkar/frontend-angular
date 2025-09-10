@@ -1,0 +1,19 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h3>Chat with NGO</h3>
+  </div>
+
+  <div class="chat-messages" #chatBox>
+    <div *ngFor="let msg of messages" [ngClass]="{'sent': msg.sender === currentUser, 'received': msg.sender !== currentUser}">
+      <div class="message-bubble">
+        <p>{{ msg.text }}</p>
+        <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input [(ngModel)]="newMessage" placeholder="Type a message..." (keyup.enter)="sendMessage()" />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

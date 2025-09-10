@@ -1,0 +1,156 @@
+<!-- donation-receipt.component.html -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-4">
+          <h2 class="mb-0 fw-bold">
+            <i class="fas fa-receipt me-2"></i>
+            Donation Receipt
+          </h2>
+          <p class="mb-0 mt-2 opacity-75">Retrieve your donation receipt</p>
+        </div>
+        
+        <div class="card-body p-5">
+          <!-- Search Section -->
+          <div class="mb-4">
+            <label for="paymentId" class="form-label fw-semibold text-muted">Payment ID</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-light border-end-0">
+                <i class="fas fa-search text-muted"></i>
+              </span>
+              <input 
+                type="text" 
+                id="paymentId"
+                [(ngModel)]="paymentId" 
+                placeholder="Enter Payment ID" 
+                class="form-control border-start-0 shadow-sm"
+                [class.is-invalid]="error && !loading"
+              />
+            </div>
+            <div *ngIf="error && !loading" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i>
+              {{ error }}
+            </div>
+          </div>
+
+          <div class="text-center mb-4">
+            <button 
+              type="button"
+              class="btn btn-primary btn-lg px-5 py-3 fw-semibold"
+              (click)="fetchReceipt()" 
+              [disabled]="loading || !paymentId.trim()"
+            >
+              <span *ngIf="!loading">
+                <i class="fas fa-file-alt me-2"></i>
+                View Receipt
+              </span>
+              <span *ngIf="loading">
+                <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                Loading...
+              </span>
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted fw-medium">Fetching your receipt...</p>
+          </div>
+
+          <!-- Receipt Details -->
+          <div *ngIf="receiptData && !loading" class="receipt-details">
+            <div class="alert alert-success border-0 mb-4" role="alert">
+              <i class="fas fa-check-circle me-2"></i>
+              <strong>Receipt Found!</strong> Your donation details are displayed below.
+            </div>
+
+            <div class="card border-0 bg-light">
+              <div class="card-header bg-white border-bottom">
+                <h4 class="mb-0 text-dark fw-bold">
+                  <i class="fas fa-receipt me-2 text-primary"></i>
+                  Receipt Summary
+                </h4>
+              </div>
+              
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Transaction ID</label>
+                      <p class="mb-0 fw-bold text-dark">{{ receiptData.payment.id }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Donation Amount</label>
+                      <p class="mb-0 fw-bold text-success fs-5">₹{{ receiptData.payment.amount }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Donor Name</label>
+                      <p class="mb-0 fw-semibold text-dark">{{ receiptData.user.name }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Date</label>
+                      <p class="mb-0 fw-semibold text-dark">{{ receiptData.payment.date }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Campaign</label>
+                      <p class="mb-0 fw-semibold text-dark">{{ receiptData.campaign.title }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <div class="receipt-item">
+                      <label class="text-muted small fw-semibold text-uppercase">Organization</label>
+                      <p class="mb-0 fw-semibold text-dark">{{ receiptData.ngo.name }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="my-4">
+                
+                <div class="text-center">
+                  <button 
+                    type="button"
+                    class="btn btn-success btn-lg px-4 py-3 me-3 fw-semibold"
+                    (click)="downloadReceiptPDF()"
+                  >
+                    <i class="fas fa-download me-2"></i>
+                    Download PDF
+                  </button>
+                  
+                  <button 
+                    type="button"
+                    class="btn btn-outline-secondary btn-lg px-4 py-3 fw-semibold"
+                  >
+                    <i class="fas fa-search me-2"></i>
+                    Search Another
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thank You Message -->
+            <div class="text-center mt-4 p-4 bg-light rounded">
+              <h5 class="text-primary fw-bold mb-2">Thank You for Your Donation!</h5>
+              <p class="text-muted mb-0">Your contribution makes a difference in the lives of those we serve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

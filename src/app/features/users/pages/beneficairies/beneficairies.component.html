@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Beneficiaries List</h2>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading && beneficiaries.length > 0">
+    <table class="table table-bordered table-hover table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>Amount</th>
+          <th>Purpose</th>
+ 
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of beneficiaries; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ b.name }}</td>
+          <td>{{ b.address }}</td>
+          <td>{{ b.amount }}</td>
+          <td>{{ b.purpose }}</td>
+     
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No data -->
+  <div *ngIf="!loading && beneficiaries.length === 0" class="alert alert-info">
+    No beneficiaries found.
+  </div>
+</div>

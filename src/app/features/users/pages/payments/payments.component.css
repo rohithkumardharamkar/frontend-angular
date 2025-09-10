@@ -1,0 +1,256 @@
+/* ========== FORM STYLES ========== */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+h4 {
+  text-align: center;
+  color: #1a202c;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+form > div {
+  margin-bottom: 20px;
+}
+
+/* ========== PRESET AMOUNT BUTTONS ========== */
+.preset-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.preset-buttons button {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  color: #4a5568;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-buttons button:hover {
+  border-color: #2b6777;
+  background: #f0fdfa;
+  color: #2b6777;
+}
+
+.preset-buttons button:active,
+.preset-buttons button.selected {
+  border-color: #2b6777;
+  background: #2b6777;
+  color: #ffffff;
+}
+
+.preset-buttons button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.3);
+}
+
+/* ========== INPUT AND SELECT ========== */
+input[type="text"],
+select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #2d3748;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #2b6777;
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+}
+
+input[type="text"]::placeholder {
+  color: #a0aec0;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+/* ========== ERROR MESSAGES ========== */
+span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #e53e3e;
+  font-weight: 500;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+}
+
+/* ========== SUBMIT BUTTON ========== */
+button[type="submit"] {
+  width: 100%;
+  padding: 14px 24px;
+  background: #2b6777;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #2b6777;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+}
+
+button[type="submit"]:disabled,
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ========== MODAL STYLES (CLEANED) ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  text-align: center;
+  font-family: inherit;
+}
+
+.modal h2 {
+  color: #28a745;
+  margin-bottom: 1rem;
+}
+
+.modal h3 {
+  color: #1a202c;
+  margin-bottom: 1rem;
+}
+
+.modal p {
+  font-size: 14px;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.modal button {
+  padding: 10px 18px;
+  margin: 8px 4px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  background-color: #2b6777;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal button:hover {
+  background-color:#2b6777;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  form {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .preset-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .preset-buttons button {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* ========== ACCESSIBILITY FOCUS STATES ========== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #2b6777;
+  outline-offset: 2px;
+}
+
+/* ========== PAGE BACKGROUND (OPTIONAL) ========== */
+body {
+  background: #f7fafc;
+  margin: 0;
+  padding: 20px 0;
+  min-height: 100vh;
+}
+
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ========== GLOBAL TRANSITION ========== */
+* {
+  transition: all 0.2s ease;
+}

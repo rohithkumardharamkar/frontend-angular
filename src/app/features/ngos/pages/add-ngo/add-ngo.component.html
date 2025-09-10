@@ -1,0 +1,136 @@
+<div class="registration-container">
+  <div class="container-fluid d-flex align-items-center h-100">
+    <div class="row w-100 g-0">
+
+      <div class="col-lg-6 form-section">
+        <div class="form-wrapper">
+          <div class="text-center mb-3">
+            <h6 class="form-title">Register Your NGO</h6>
+            <p class="form-subtitle">Empower Communities, Create Change – Be Part of Something Bigger</p>
+          </div>
+
+          <form [formGroup]="ngoForm" (ngSubmit)="onSubmit()" class="registration-form">
+            
+            <div class="form-group">
+              <label for="ngo-name-input" class="form-label">Organization Name</label>
+              <input 
+                type="text" 
+                formControlName="ngo_name" 
+                placeholder="Enter your organization name"
+                id="ngo-name-input" 
+                class="form-control"
+                [class.is-invalid]="isFieldInvalid('ngo_name')" />
+              <div *ngIf="isFieldInvalid('ngo_name')" class="invalid-feedback">
+                {{ getFieldError('ngo_name') }}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ngo-mission-input" class="form-label">Mission Statement</label>
+              <textarea 
+                formControlName="ngo_mission" 
+                placeholder="Describe your organization's mission and goals"
+                id="ngo-mission-input" 
+                class="form-control" 
+                rows="3"
+                [class.is-invalid]="isFieldInvalid('ngo_mission')"></textarea>
+              <div *ngIf="isFieldInvalid('ngo_mission')" class="invalid-feedback">
+                {{ getFieldError('ngo_mission') }}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="location" class="form-label">Location</label>
+              <select 
+                id="location" 
+                formControlName="ngo_location" 
+                class="form-select"
+                [class.is-invalid]="isFieldInvalid('ngo_location')">
+                <option value="" disabled selected>Select your state</option>
+                <option value="andhrapradesh">Andhra Pradesh</option>
+                <option value="arunachalpradesh">Arunachal Pradesh</option>
+                <option value="assam">Assam</option>
+                <option value="bihar">Bihar</option>
+                <option value="chhattisgarh">Chhattisgarh</option>
+                <option value="goa">Goa</option>
+                <option value="gujarat">Gujarat</option>
+                <option value="haryana">Haryana</option>
+                <option value="himachalpradesh">Himachal Pradesh</option>
+                <option value="jharkhand">Jharkhand</option>
+                <option value="karnataka">Karnataka</option>
+                <option value="kerala">Kerala</option>
+                <option value="madhyapradesh">Madhya Pradesh</option>
+                <option value="maharashtra">Maharashtra</option>
+                <option value="manipur">Manipur</option>
+                <option value="meghalaya">Meghalaya</option>
+                <option value="mizoram">Mizoram</option>
+                <option value="nagaland">Nagaland</option>
+                <option value="odisha">Odisha</option>
+                <option value="punjab">Punjab</option>
+                <option value="rajasthan">Rajasthan</option>
+                <option value="sikkim">Sikkim</option>
+                <option value="tamilnadu">Tamil Nadu</option>
+                <option value="telangana">Telangana</option>
+                <option value="tripura">Tripura</option>
+                <option value="uttarpradesh">Uttar Pradesh</option>
+                <option value="uttarakhand">Uttarakhand</option>
+                <option value="westbengal">West Bengal</option>
+              </select>
+              <div *ngIf="isFieldInvalid('ngo_location')" class="invalid-feedback">
+                {{ getFieldError('ngo_location') }}
+              </div>
+            </div>
+
+            <div *ngIf="serverError" class="alert alert-danger">
+              {{ serverError }}
+            </div>
+
+            <div *ngIf="serverDown" class="alert alert-warning">
+              Backend server is currently unreachable. Please try again later.
+            </div>
+
+            <div class="form-group">
+              <button 
+                type="submit" 
+                class="btn submit-btn w-100" 
+                [disabled]="isSubmitting">
+                <ng-container *ngIf="!isSubmitting">Register NGO</ng-container>
+                <ng-container *ngIf="isSubmitting">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Registering...
+                </ng-container>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6 image-section">
+        <div class="image-wrapper">
+          <img src="image1.png" alt="NGO Community" class="hero-image">
+          <div class="image-overlay">
+            <div class="overlay-content">
+              <h2 class="overlay-title">Together, We Make a Difference</h2>
+              <p class="overlay-text">
+                Join thousands of donors supporting meaningful causes and empowering communities across the nation.
+              </p>
+
+              <div class="stats d-flex justify-content-around mt-3">
+                <div class="stat-item text-center">
+                  <strong>{{ totalNgos }}</strong>
+                  <span>NGOs Registered</span>
+                </div>
+                <div class="stat-item text-center">
+                  <strong>{{ totalBeneficiaries }}</strong>
+                  <span>Donors Contributing</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

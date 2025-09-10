@@ -1,0 +1,86 @@
+<div class="settings-container">
+  <header class="settings-header">
+    <div class="header-content">
+      <h1>Account Settings</h1>
+      <p>Manage your account and security preferences</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="openClick()">Ngo Profile</button>
+      <button class="btn btn-warning" (click)="openPasswordModal()">Change Password</button>
+      <button class="btn btn-danger" (click)="openModal()">Delete Account</button>
+    </div>
+  </header>
+
+  <!-- Profile Section -->
+  <div class="section">
+    <profile></profile>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal-backdrop" *ngIf="showPasswordForm">
+    <div class="modal">
+      <h2>Update Password</h2>
+      <form [formGroup]="passwordForm" (ngSubmit)="submitPassword()">
+        <div class="form-group">
+          <label for="new_password">New Password</label>
+          <input
+            class="form-control"
+            [type]="showNewPassword ? 'text' : 'password'"
+            id="new_password"
+            formControlName="new_password"
+          />
+          <button type="button" class="eye-btn" (click)="togglePasswordVisibility('new')">
+            {{ showNewPassword ? 'Hide' : 'Show' }}
+          </button>
+          <div
+            *ngIf="passwordForm.get('new_password')?.touched && passwordForm.get('new_password')?.invalid"
+            class="error"
+          >
+            Password must be at least 8 characters.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password">Confirm Password</label>
+          <input
+            class="form-control"
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirm_password"
+            formControlName="confirm_password"
+          />
+          <button type="button" class="eye-btn" (click)="togglePasswordVisibility('confirm')">
+            {{ showConfirmPassword ? 'Hide' : 'Show' }}
+          </button>
+          <div
+            *ngIf="passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirm_password')?.touched"
+            class="error"
+          >
+            Passwords do not match.
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" [disabled]="isSubmitting" class="btn btn-primary">
+            {{ isSubmitting ? 'Updating...' : 'Update Password' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="closePasswordModal()">Cancel</button>
+        </div>
+
+        <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2>Confirm Delete</h2>
+      <p>Are you sure you want to delete your NGO account? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

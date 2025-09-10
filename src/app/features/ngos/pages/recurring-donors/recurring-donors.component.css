@@ -1,0 +1,102 @@
+/* Base & Container */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #2c3e50;
+  margin: 0;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  border: 1.5px solid #d1d9e0;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+  transition: 0.2s;
+  height: 42px;
+  background: #fff;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52,152,219,0.1);
+  outline: none;
+}
+.form-control::placeholder {
+  color: #7f8c8d;
+  font-weight: 400;
+}
+
+/* Table */
+.table-responsive {
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  background: #f8f9fb;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #5a6c7d;
+  padding: 1rem 0.75rem;
+  border-bottom: 2px solid #e8ecf1;
+}
+.table td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid #f1f3f4;
+  vertical-align: middle;
+}
+.table-hover tbody tr:hover {
+  background: #f8fafe;
+}
+
+/* Totals Summary */
+.donor-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #f8f9fb;
+  border: 1px solid #e8ecf1;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 14px;
+}
+.donor-summary strong {
+  color: #34495e;
+}
+
+/* Pagination */
+.pagination {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.page-link {
+  border: 1px solid #d1d9e0;
+  padding: 0.5rem 0.75rem;
+  margin: 0 1px;
+  background: #fff;
+  color: #5a6c7d;
+  font-weight: 500;
+}
+.page-item.active .page-link {
+  background: #3498db;
+  border-color: #3498db;
+  color: #fff;
+}
+.page-item:not(.disabled) .page-link:hover {
+  background: #ecf0f1;
+  color: #2c3e50;
+}

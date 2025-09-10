@@ -1,0 +1,95 @@
+<div class="container my-4">
+  <!-- Search & Filters -->
+  <div class="row mb-3">
+    <div class="col-md-4 mb-2">
+      <input type="text" class="form-control" placeholder="Search by NGO Name"
+        [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange($event)">
+    </div>
+    <div class="col-md-4 mb-2">
+      <input type="text" class="form-control" placeholder="Filter by Location"
+        [(ngModel)]="locationFilter" (ngModelChange)="onFilterChange()">
+    </div>
+    <div class="col-md-4 mb-2">
+      <select class="form-select" [(ngModel)]="blacklistedFilter" (change)="onFilterChange()">
+        <option value="">All</option>
+        <option value="true">Blacklisted</option>
+        <option value="false">Not Blacklisted</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Loading NGOs...</p>
+  </div>
+
+  <!-- NGO Table -->
+  <div *ngIf="!loading && ngos.length" class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Owner</th>
+          <th>Location</th>
+          <th>Verified</th>
+          <th>Blacklisted</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ngo of ngos; let i = index">
+          <td>{{ (currentPage - 1) * perPage + i + 1 }}</td>
+          <td>{{ ngo.ngo_name }}</td>
+          <td>{{ ngo.owner_details?.user_name || '-' }}</td>
+          <td>{{ ngo.ngo_location }}</td>
+          <td>{{ ngo.is_verified ? 'Yes' : 'No' }}</td>
+          <td [ngClass]="{'text-danger': ngo.ngo_blacklisted, 'text-success': !ngo.ngo_blacklisted}">
+            {{ ngo.ngo_blacklisted ? 'Yes' : 'No' }}
+          </td>
+          <td>
+            <button class="btn btn-sm btn-danger me-2" (click)="deleteNgo(ngo.ngo_id)">Delete</button>
+            <button class="btn btn-sm btn-primary" id="more" (click)="viewMore(ngo.ngo_id)">View More</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!loading && !ngos.length" class="text-center text-muted my-4">
+    No NGOs found.
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="!loading && totalItems > perPage" class="mt-3">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="onPageChange(currentPage - 1)">Previous</button>
+      </li>
+      <li class="page-item" *ngFor="let page of pages" [class.active]="currentPage === page">
+        <button class="page-link" (click)="onPageChange(page)">{{ page }}</button>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === pages.length">
+        <button class="page-link" (click)="onPageChange(currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- Custom Modal -->
+<div class="custom-modal" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h5>NGO Summary: {{ selectedNgoSummary?.ngo_name }}</h5>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Total Campaigns:</strong> {{ selectedNgoSummary?.total_campaigns }}</p>
+      <p><strong>Total Donations:</strong> {{ selectedNgoSummary?.total_donations }}</p>
+      <p><strong>Average Donation per Campaign:</strong> {{ selectedNgoSummary?.average_donation_per_campaign }}</p>
+      <p><strong>Active Campaigns:</strong> {{ selectedNgoSummary?.active_campaigns }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="hero-container" id="hero-container">
+  
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero-section">
+    <div class="hero-content" id="hero-content">
+     
+      
+      <h2 class="hero-title" id="hero-title">
+        Join us in making a difference.
+        <span >Your generosity can brighten someone's tomorrow.</span>
+      </h2>
+      
+      <p class="hero-description">
+      Give with purpose, act with heart. Support authentic causes and watch your impact transform lives in real time.
+      </p>
+      
+      <div class="hero-actions">
+        <a 
+          *ngIf="user_data !== 'ngo_admin'" 
+          [routerLink]="['/regsterngo']" 
+          class="primary-cta" 
+          id="start-campaign-user">
+          Start a Campaign
+        </a>
+        
+        <a 
+          [routerLink]="['/ngos']" 
+                    *ngIf="user_data == 'ngo_admin'" 
+
+          class="primary-cta admin-cta" 
+          id="start-campaign-admin">
+          <i class="fas fa-tachometer-alt"></i>
+          NGO Dashboard
+        </a>
+        
+        <a           *ngIf="user_data !== 'ngo_admin'" 
+
+          [routerLink]="['/campaigns']" 
+          class="secondary-cta">
+          <i class="fas fa-search"></i>
+          Explore Campaigns
+        </a>
+      </div>
+      
+ 
+      
+    </div>
+    
+    <!-- Hero Image Section -->
+    <div class="hero-image-container" id="hero-image-container">
+      <div class="image-wrapper">
+        <img 
+          src="main.png" 
+          alt="People making a difference through charitable giving" 
+          class="hero-image" 
+          id="hero-image"
+          loading="eager"
+         />
+        
+       
+      </div>
+      
+      <!-- Background Decorative Elements -->
+      <div class="bg-decoration decoration-1"></div>
+      <div class="bg-decoration decoration-2"></div>
+      <div class="bg-decoration decoration-3"></div>
+    </div>
+  </section>
+  
+
+
+</div>
+
+<!-- Include other components -->
+
+
+
+
+
+
+
+
+
+
+
+<app-footer></app-footer>
