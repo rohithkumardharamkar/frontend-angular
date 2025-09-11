@@ -1,24 +1,19 @@
 <div class="dashboard-container">
 
-  <!-- Loading Spinner -->
   <div *ngIf="loading" class="text-center py-5">
     <div class="spinner-border text-primary" role="status"></div>
     <p class="mt-2 text-muted">Loading dashboard...</p>
   </div>
 
-  <!-- Error Message -->
   <div *ngIf="error" class="alert alert-danger d-flex align-items-center">
     <i class="fas fa-exclamation-triangle me-2"></i>
     {{ error }}
   </div>
 
-  <!-- Dashboard Content -->
   <div *ngIf="!loading && !error && dashboard">
 
-    <!-- Header -->
 
 
-    <!-- Stats Cards -->
     <div class="row g-3 mb-4" *ngIf="ngoId">
       <div class="col-6 col-md-3" *ngFor="let card of [
           {icon:'fas fa-bullhorn', title:'Total Campaigns', value: dashboard.total_campaigns, bg:'bg-info'},
@@ -38,12 +33,10 @@
 
     <div class="row g-3 mb-4" *ngIf="!ngoId">
       <div class="col-6 col-md-3" *ngFor="let card of [
-                  {icon:'fas fa-building', title:'Total NGOs', value: dashboard.total_ngos, bg:'bg-secondary'},
-
+          {icon:'fas fa-building', title:'Total NGOs', value: dashboard.total_ngos, bg:'bg-secondary'},
           {icon:'fas fa-bullhorn', title:'Total Campaigns', value: dashboard.total_campaigns_all, bg:'bg-info'},
-                    {icon:'fas fa-users', title:'Total Donors', value: dashboard.total_donors_all, bg:'bg-primary'},
+          {icon:'fas fa-users', title:'Total Donors', value: dashboard.total_donors_all, bg:'bg-primary'},
           {icon:'fas fa-hand-holding-heart', title:'Total Donations', value: dashboard.total_donations_all | currency:'INR':'symbol':'1.0-0', bg:'bg-success'},
-
           {icon:'fas fa-play-circle', title:'Active Campaigns', value: dashboard.active_campaigns_all, bg:'bg-success'},
           {icon:'fas fa-clock', title:'Pending Approvals', value: dashboard.pending_approvals_all, bg:'bg-warning'},
           {icon:'fas fa-heart', title:'Beneficiaries', value: dashboard.total_beneficiaries_all, bg:'bg-info'},
@@ -58,7 +51,6 @@
         </div>
       </div>
 
-      <!-- Top Performing NGO -->
       <div class="col-12">
         <div class="stat-card p-3 d-flex align-items-center">
           <div class="card-icon bg-warning me-3"><i class="fas fa-trophy"></i></div>
@@ -67,7 +59,6 @@
             <div class="top-item d-flex justify-content-between">
               <p class="mb-0">{{ dashboard.top_ngo?.name || 'No NGOs yet' }}</p>
               <p class="mb-0" *ngIf="dashboard.top_ngo?.total_donations">
-                <!-- ₹{{ dashboard.top_ngo.total_donations | number:'1.0-0' }} -->
               </p>
             </div>
           </div>
@@ -99,31 +90,31 @@
     </div>
 
     <div *ngIf="ngoId">
-  <div class="table-section" *ngIf="topDonors.length > 0; else noDonors">
-    <h4 class="mb-2"><i class="fas fa-medal me-2"></i>Top 10 Donors</h4>
-    <div class="table-responsive table-card">
-      <table class="table table-hover mb-0">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Donor Name</th>
-            <th class="text-end">Total Donations</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let donor of topDonors; let i = index">
-            <td>{{ i+1 }}</td>
-            <td><i class="fas fa-user me-2 text-muted"></i>{{ donor.user_name }}</td>
-            <td class="text-end">₹{{ donor.total_donated | number:'1.0-0' }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+      <div class="table-section" *ngIf="topDonors.length > 0; else noDonors">
+        <h4 class="mb-2"><i class="fas fa-medal me-2"></i>Top 10 Donors</h4>
+        <div class="table-responsive table-card">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Donor Name</th>
+                <th class="text-end">Total Donations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let donor of topDonors; let i = index">
+                <td>{{ i+1 }}</td>
+                <td><i class="fas fa-user me-2 text-muted"></i>{{ donor.user_name }}</td>
+                <td class="text-end">₹{{ donor.total_donated | number:'1.0-0' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-  <ng-template #noDonors>
-  </ng-template>
-</div>
+      <ng-template #noDonors>
+      </ng-template>
+    </div>
 
   </div>
   <app-dashboard-graphs></app-dashboard-graphs>

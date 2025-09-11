@@ -8,14 +8,12 @@ import { throwError } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
-  
-  
+
   const token = localStorage.getItem('token') || 
                 localStorage.getItem('authToken') || 
                 localStorage.getItem('access_token') ||
                 localStorage.getItem('jwt');
-  
-  
+
   const authReq = token && token.trim() !== '' && token !== 'null' 
     ? req.clone({
         setHeaders: {
@@ -23,8 +21,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         },
       })
     : req;
-  
-  
+
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
       console.error('HTTP Error Details:', {
@@ -34,15 +31,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         message: error.message,
         error: error.error
       });
-      
+
       if (error.status === 401) {
         localStorage.removeItem('token');
         localStorage.removeItem('authToken');
         localStorage.removeItem('access_token');
         localStorage.removeItem('jwt');
         router.navigate(['/auth/register']);
-      }
-      
+      } 
       return throwError(() => error);
     })
   );

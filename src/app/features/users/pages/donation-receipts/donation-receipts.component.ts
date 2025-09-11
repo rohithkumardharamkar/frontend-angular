@@ -50,7 +50,7 @@ export class DonationReceiptsComponent {
 
     doc.setFontSize(12);
     doc.text(`Receipt ID: ${d.payment.id}`, 20, 30);
-    doc.text(`Date: ${new Date(d.payment.created_at).toLocaleString()}`, 20, 38);
+    doc.text(`Date: ${new Date(d.payment.date).toLocaleString()}`, 20, 38);
     doc.text(`Amount: ₹${d.payment.amount}`, 20, 46);
     doc.text(`Payment Type: ${d.payment.type}`, 20, 54);
 
@@ -81,5 +81,11 @@ export class DonationReceiptsComponent {
     doc.text("Thank you for supporting our cause.", 20, 210);
 
     doc.save(`Receipt_${d.payment.id}.pdf`);
+  }
+
+  resetForm() {
+    this.paymentId = '';
+    this.receiptData = null;
+    this.error = '';
   }
 }

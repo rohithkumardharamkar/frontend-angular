@@ -1,55 +1,56 @@
 .donations-container {
-  padding: 30px; /* increased from 20px */
+  padding: 30px;
 }
 
 .page-header {
   text-align: center;
-  margin-bottom: 40px; /* increased from 30px */
+  margin-bottom: 40px;
 }
 
 .page-title {
   font-size: 28px;
   font-weight: 700;
   color: #2b6777;
-  margin-bottom: 10px; /* added spacing below title */
+  margin-bottom: 10px;
 }
 
 .page-subtitle {
   font-size: 16px;
   color: #555;
-  margin-bottom: 20px; /* added spacing below subtitle */
+  margin-bottom: 20px;
 }
 
 .stats-cards {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 40px; /* increased from 30px */
+  margin-bottom: 40px;
   flex-wrap: wrap;
 }
 
 .stats-card {
   background: #fff;
   border-radius: 10px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-  padding: 25px; /* increased from 20px */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  padding: 25px;
   width: 220px;
   text-align: center;
-  margin-bottom: 25px; /* increased from 15px */
-  transition: transform 0.2s;
+  margin-bottom: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .stats-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
 .stats-icon {
-  font-size: 32px; /* slightly bigger */
+  font-size: 32px;
   color: #2b6777;
-  margin-bottom: 15px; /* increased from 10px */
+  margin-bottom: 15px;
 }
 
 .stats-value {
-  font-size: 24px; /* slightly bigger */
+  font-size: 24px;
   font-weight: bold;
 }
 
@@ -62,60 +63,16 @@
   text-align: center;
   font-size: 16px;
   color: #666;
-  margin: 40px 0; /* increased from 30px */
+  margin: 40px 0;
 }
 
-.state-message.error {
-  color: red;
-}
-
-.state-message.empty {
-  color: #888;
-}
-
-.donations-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px; /* increased from 20px */
-}
-
-.donation-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  padding: 20px; /* increased from 15px */
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.donation-card:hover {
-  transform: translateY(-3px);
-}
-
-.donation-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: bold;
-  margin-bottom: 15px; /* increased from 10px */
-}
-
-.donation-body {
-  font-size: 14px;
-  color: #555;
-}
-
-.meta span {
-  display: block;
-  margin-top: 8px; /* increased from 5px */
-}
+.state-message.error { color: red; }
+.state-message.empty { color: #888; }
 
 .modal-overlay {
   position: fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
+  top:0; left:0;
+  width:100%; height:100%;
   background: rgba(0,0,0,0.6);
   display: flex;
   align-items: center;
@@ -125,68 +82,130 @@
 
 .donation-modal {
   background: #fff;
-  padding: 35px; /* increased from 25px */
+  padding: 35px;
   border-radius: 10px;
   width: 400px;
   max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px; /* increased from 15px */
-}
-
-.modal-header h3 {
-  margin: 0;
+  margin-bottom: 20px;
 }
 
 .modal-header button {
   background: none;
   border: none;
-  font-size: 26px; /* slightly bigger */
+  font-size: 26px;
   cursor: pointer;
 }
 
 .modal-content p {
-  margin: 10px 0; /* increased from 8px */
+  margin: 10px 0;
 }
-.stats-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* increased from 0 3px 8px rgba(0,0,0,0.1) */
-  padding: 25px;
-  width: 220px;
-  text-align: center;
-  margin-bottom: 25px;
-  transition: transform 0.2s, box-shadow 0.2s;
+/* Base & Container */
+body { font-family: system-ui, sans-serif; background: #f5f7fa; color: #2c3e50; margin: 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; background: #fff; min-height: 100vh; }
+
+/* Form Controls */
+.form-control, .form-select {
+  border: 1.5px solid #d1d9e0; border-radius: 6px; padding: 0.75rem 1rem; font-size: 14px; transition: 0.2s;
+  height: 42px; background: #fff;
+}
+.form-control:focus, .form-select:focus { border-color: #3498db; box-shadow: 0 0 0 2px rgba(52,152,219,0.1); outline: none; }
+.form-control::placeholder { color: #7f8c8d; font-weight: 400; }
+
+/* Buttons */
+.btn { border-radius: 5px; font-size: 13px; font-weight: 500; padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; }
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 12px; }
+.btn-primary { background: #3498db; color: #fff; }
+.btn-primary:hover { background: #2980b9; transform: translateY(-2px); }
+.btn-danger { background: #e74c3c; color: #fff; }
+.btn-danger:hover { background: #c0392b; transform: translateY(-2px); }
+#more { background: #2b6777; color: #fff; }
+#more:hover { background: #1e4f5c; transform: translateY(-2px); }
+
+/* Table */
+.table-responsive { background: #fff; border: 1px solid #e8ecf1; border-radius: 8px; overflow-x: auto; }
+.table { width: 35%; border-collapse: collapse; font-size: 14px; }
+.table th { background: #f8f9fb; font-weight: 600; font-size: 13px; text-transform: uppercase; color: #5a6c7d; padding: 1rem 0.75rem; border-bottom: 2px solid #e8ecf1; }
+.table td { padding: 1rem 0.75rem; border-bottom: 1px solid #f1f3f4; vertical-align: middle; }
+.table-hover tbody tr:hover { background: #f8fafe; }
+.text-danger { color: #e74c3c; font-weight: 600; text-transform: uppercase; font-size: 12px; }
+.text-success { color: #27ae60; font-weight: 600; text-transform: uppercase; font-size: 12px; }
+
+/* Pagination */
+.pagination { justify-content: center; margin-top: 1.5rem; }
+.page-link { border: 1px solid #d1d9e0; padding: 0.5rem 0.75rem; margin: 0 1px; background: #fff; color: #5a6c7d; font-weight: 500; }
+.page-item.active .page-link { background: #3498db; border-color: #3498db; color: #fff; }
+.page-item:not(.disabled) .page-link:hover { background: #ecf0f1; color: #2c3e50; }
+
+/* Modal */
+.custom-modal { position: fixed; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; background: rgba(44,62,80,0.5); backdrop-filter: blur(2px); }
+.modal-content { background: #fff; border-radius: 8px; max-width:500px; width:90%; }
+.modal-header { color: #fff; padding: 1rem; display:flex; justify-content:space-between; align-items:center; }
+.modal-body { padding: 1.5rem; }
+.close-btn { background:none; border:none; color:#000000; font-size:20px; cursor:pointer; }
+/* Modal Overlay */
+.custom-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(44,62,80,0.6);
+  backdrop-filter: blur(2px);
+  z-index: 1050;
 }
 
-.stats-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* stronger on hover */
+/* Modal Box */
+.modal-content {
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  transform: scale(0.95);
+  opacity: 0;
+  animation: modalIn 0.25s ease-out forwards;
 }
 
-.donation-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 5px 12px rgba(0,0,0,0.30); /* increased from 0 2px 6px */
-  padding: 20px;
+/* Animation */
+@keyframes modalIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Header */
+.modal-header {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Body */
+.modal-body {
+  padding: 1.5rem;
+}
+
+/* Close Button */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.donation-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(0,0,0,0.2); /* stronger on hover */
-}
+/* Light Theme */
+body.light .modal-content { background: #fff; color: #2c3e50; }
+body.light .modal-header { background: #34495e; color: #fff; }
+body.light .close-btn { color: #fff; }
 
-.donation-modal {
-  background: #fff;
-  padding: 35px;
-  border-radius: 10px;
-  width: 400px;
-  max-width: 90%;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* increased from default */
-}
+/* Dark Theme */
+body.dark .modal-content { background: #2c3e50; color: #ecf0f1; }
+body.dark .modal-header { background: #1e2a35; color: #ecf0f1; }
+body.dark .close-btn { color: #ecf0f1; }

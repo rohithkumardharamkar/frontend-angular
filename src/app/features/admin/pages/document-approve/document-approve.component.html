@@ -29,8 +29,8 @@
             <button class="btn btn-sm btn-primary me-2" (click)="viewDocuments(ngo.ngo_id)">
               View Documents
             </button>
-            <button class="btn btn-sm btn-success" 
-                    (click)="verifyNgo(ngo)" 
+            <button class="btn btn-sm btn-success"
+                    (click)="verifyNgo(ngo)"
                     [disabled]="verifyingId === ngo.ngo_id">
               <span *ngIf="verifyingId === ngo.ngo_id">Updating...</span>
               <span *ngIf="verifyingId !== ngo.ngo_id">
@@ -43,9 +43,9 @@
     </table>
   </div>
 
-  <!-- No NGOs -->
-  <div *ngIf="!loading && ngos.length === 0" class="text-center text-muted my-4">
-    No NGOs found.
+  <!-- No NGOs / Error Messages -->
+  <div *ngIf="!loading && errorMessage" class="text-center my-4">
+    <p class="text-muted">{{ errorMessage }}</p>
   </div>
 
   <!-- Pagination Controls -->

@@ -23,7 +23,7 @@
             <!-- Category -->
             <div class="col-md-2">
               <select class="form-select" formControlName="category">
-                <option value="" selected>All Categories</option>
+                <option value="All" selected>All Categories</option>
                 <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
               </select>
             </div>
@@ -31,19 +31,13 @@
             <!-- Location -->
             <div class="col-md-2">
               <select class="form-select" formControlName="location">
-                <option value="" selected>All Locations</option>
+                <option value="All" selected>All Locations</option>
                 <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
               </select>
             </div>
 
             <!-- Reset -->
-            <div class="col-md-2">
-              <button type="button"
-                      class="btn btn-outline-danger w-100"
-                      (click)="resetFilters()">
-                Reset
-              </button>
-            </div>
+         
           </div>
         </form>
       </div>

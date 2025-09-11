@@ -25,7 +25,6 @@ import { CampaignDetailsComponent } from './features/ngos/pages/campaign-details
 import { authGuard } from './core/guards/auth/auth.guard';
 import { CampaignReportsComponent } from './features/admin/pages/campaign-reports/campaign-reports.component';
 import { CampaignDetailCardComponent } from './features/ngos/pages/campaign-detail-card/campaign-detail-card.component';
-// import { TransactionComponent } from './features/ngos/pages/ngo-donors/ngo-donors';
 import { FraudDetectComponent } from './features/admin/pages/fraud-detect/fraud-detect.component';
 import { DocumentApproveComponent } from './features/admin/pages/document-approve/document-approve.component';
 import { MyDocumentsComponent } from './features/ngos/pages/ngo-documents/ngo-documents.component';
@@ -47,7 +46,6 @@ import { BeneficiariesComponent } from './features/users/pages/ngos/beneficiarie
 import { DonationReceiptsComponent } from './features/users/pages/donation-receipts/donation-receipts.component';
 import { FavoriteNgosComponent } from './features/users/pages/favorite-ngos/favorite-ngos.component';
 import { DonorCampaignsComponent } from './features/users/pages/campaigns/campaigns.component';
-// import { BeneficairiesComponent } from './features/users/pages/beneficairies/beneficairies.component';
 import { PageNotFoundComponent } from './features/users/pages/page-not-found/page-not-found.component';
 import { UsersprofileComponent } from './features/users/pages/user-profile/user-profile.component';
 import { NgoProfileComponent } from './features/ngos/pages/ngo-profile/profile.component';
@@ -56,12 +54,10 @@ import { ImpactComponent } from './features/users/pages/impact/impact.component'
 import { ReportsPageComponent } from './features/admin/pages/reports-page/reports-page.component';
 import { MissionComponent } from './features/users/pages/mission/mission.component';
 import { OtpLoginComponent } from './features/users/pages/otp-login/otplogin.component';
+import { roleGuard } from './core/guards/roles/role.guard';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: MainPage,
-  },
+  { path: '', component: MainPage },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'about', component: AboutComponent },
   { path: 'beneficiaries', component: BeneficiariesComponent },
@@ -77,27 +73,27 @@ export const routes: Routes = [
     children: [
       { path: 'login', component: LoginComponent },
       { path: 'register', component: UserRegistrationComponent },
-        { path: 'otplogin', component:OtpLoginComponent },
-
+      { path: 'otplogin', component: OtpLoginComponent },
     ],
   },
   { path: 'search', component: SearchaccountComponent },
   { path: 'verify', component: VerifyaccountComponent },
   { path: 'campaigns', component: CampaignCardComponent },
+
   {
     path: 'ngos',
     component: BodyComponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['ngo_admin'] },
     children: [
-      { path: 'addcampaign', component: CampaignFormComponent },
       { path: '', component: NgoAnalyticsComponent },
+      { path: 'addcampaign', component: CampaignFormComponent },
       { path: 'notification', component: SendMessageComponent },
       { path: 'donations', component: DonationsComponent },
       { path: 'campaigns', component: ViewcampaignsComponent },
       { path: 'benefit', component: AddBeneficiariesComponent },
       { path: 'uploads', component: DocumentUploadComponent },
       { path: 'details', component: CampaignDetailCardComponent },
-      // { path: 'transactions', component: TransactionComponent },
       { path: 'mydocuments', component: MyDocumentsComponent },
       { path: 'donors', component: DonorsComponent },
       { path: 'analytics', component: NgoAnalyticsComponent },
@@ -107,15 +103,15 @@ export const routes: Routes = [
       { path: 'campaigndonations', component: CampaignDonorsComponent },
       { path: 'myprofile', component: NgoSettingsComponent },
       { path: 'topdonors', component: RecurringDonorsComponent },
-      {path:'ngoprofile',component:NgoProfileComponent}
+      { path: 'ngoprofile', component: NgoProfileComponent }
     ],
   },
+
   {
     path: 'admin',
-    // canActivate: [authGuard],
-
     component: AdminDashboardComponent,
-
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['admin'] },
     children: [
       { path: '', component: AdminStatsComponent },
       { path: 'users', component: AdminUsersComponent },
@@ -126,7 +122,6 @@ export const routes: Routes = [
       { path: 'documents', component: DocumentApproveComponent },
       { path: 'ngodocuments', component: NgoDocumentsComponent },
       { path: 'reports-page', component: ReportsPageComponent },
-
       {
         path: 'management',
         component: ManagementComponent,
@@ -137,7 +132,6 @@ export const routes: Routes = [
           { path: 'campaigns', component: AdminCampaignsComponent },
         ],
       },
-
       { path: 'operations', component: OperationsComponent },
       { path: 'insights', component: InsightsComponent },
     ],
@@ -146,16 +140,17 @@ export const routes: Routes = [
   { path: 'regsterngo', component: AddingNgoComponent },
   { path: 'details', component: CampaignDetailsComponent },
   { path: 'profile', component: UsersprofileComponent },
-  {path: 'donations',component: UserDonationsComponent},
+  { path: 'donations', component: UserDonationsComponent },
+
   {
     path: 'user',
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard],
+    data: { roles: ['users'] },
     children: [
-      {
-        path: 'favorites',
-        component: UserFavoriteNgosComponent,
-      },
+      { path: 'favorites', component: UserFavoriteNgosComponent },
+      { path: 'donations', component: UserDonationsComponent },
     ],
   },
+
   { path: '**', component: PageNotFoundComponent },
 ];

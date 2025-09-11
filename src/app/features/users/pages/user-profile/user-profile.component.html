@@ -9,7 +9,6 @@
           <div class="section-divider"></div>
         </div>
         <div class="form-grid">
-          <!-- Full Name -->
           <div class="form-group">
             <label for="user_name">Full Name <span class="required">*</span></label>
             <input id="user_name" type="text" formControlName="user_name" placeholder="Enter full name"
@@ -17,15 +16,13 @@
             <div class="error-message" *ngIf="hasError('user_name')">{{ getErrorMessage('user_name') }}</div>
           </div>
 
-          <!-- Email -->
           <div class="form-group">
             <label for="user_email">Email <span class="required">*</span></label>
-            <input id="user_email" type="email" readonly formControlName="user_email"
-              placeholder="Enter email" [class.error]="hasError('user_email')" />
+            <input id="user_email" type="email" readonly formControlName="user_email" placeholder="Enter email"
+              [class.error]="hasError('user_email')" />
             <div class="error-message" *ngIf="hasError('user_email')">{{ getErrorMessage('user_email') }}</div>
           </div>
 
-          <!-- Mobile -->
           <div class="form-group">
             <label for="user_mobile">Mobile Number <span class="required">*</span></label>
             <input id="user_mobile" type="text" formControlName="user_mobile" placeholder="Enter mobile number"
@@ -33,7 +30,6 @@
             <div class="error-message" *ngIf="hasError('user_mobile')">{{ getErrorMessage('user_mobile') }}</div>
           </div>
 
-          <!-- Gender -->
           <div class="form-group">
             <label for="user_gender">Gender <span class="required">*</span></label>
             <select id="user_gender" formControlName="user_gender" [disabled]="!isEditing" [class.error]="hasError('user_gender')">
@@ -44,7 +40,6 @@
             <div class="error-message" *ngIf="hasError('user_gender')">{{ getErrorMessage('user_gender') }}</div>
           </div>
 
-          <!-- DOB -->
           <div class="form-group">
             <label for="user_dob">Date of Birth <span class="required">*</span></label>
             <input id="user_dob" type="date" formControlName="user_dob" [readonly]="!isEditing" [class.error]="hasError('user_dob')" />
@@ -100,7 +95,7 @@
       <!-- Profile Photo Section -->
       <div class="form-section">
         <div class="form-group">
-          <label for="photoUpload">Profile Photo <span class="required">*</span></label>
+          <label for="photoUpload">Profile Photo</label> <!-- removed required asterisk -->
           <div class="photo-preview" *ngIf="previewUrl">
             <img [src]="previewUrl" alt="Profile Photo" class="preview-image" />
             <button type="button" class="remove-photo" (click)="removePhoto()" *ngIf="isEditing"><i class="icon-close"></i></button>
@@ -118,7 +113,7 @@
         <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="!isEditing">Cancel</button>
         <button type="button" class="btn btn-warning" *ngIf="!isEditing" (click)="enableEdit()">Edit</button>
         <button type="submit" class="btn btn-primary" *ngIf="isEditing"
-          [disabled]="profileForm.invalid || isPhotoMissing() || loading">
+          [disabled]="profileForm.invalid || loading">
           {{ loading ? 'Updating...' : 'Save Changes' }}
         </button>
       </div>

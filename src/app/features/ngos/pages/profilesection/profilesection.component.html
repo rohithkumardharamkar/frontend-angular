@@ -1,13 +1,14 @@
 <div class="settings-container">
-  <header class="settings-header">
-    <div class="header-content">
-      <h1>Account Settings</h1>
+  <!-- Header -->
+  <header class="settings-header d-flex justify-content-between align-items-center p-3">
+    <div>
+      <h3>Account Settings</h3>
       <p>Manage your account and security preferences</p>
     </div>
-    <div class="header-actions">
-      <button class="btn btn-primary" (click)="openClick()">Ngo Profile</button>
-      <button class="btn btn-warning" (click)="openPasswordModal()">Change Password</button>
-      <button class="btn btn-danger" (click)="openModal()">Delete Account</button>
+    <div>
+      <button class="btn btn-primary me-2" (click)="openClick()">NGO Profile</button>
+      <button class="btn btn-warning me-2" (click)="openPasswordModal()">Change Password</button>
+      <button class="btn btn-danger" (click)="openDeleteModal()">Delete Account</button>
     </div>
   </header>
 
@@ -17,69 +18,88 @@
   </div>
 
   <!-- Password Modal -->
-  <div class="modal-backdrop" *ngIf="showPasswordForm">
-    <div class="modal">
-      <h2>Update Password</h2>
-      <form [formGroup]="passwordForm" (ngSubmit)="submitPassword()">
-        <div class="form-group">
-          <label for="new_password">New Password</label>
-          <input
-            class="form-control"
-            [type]="showNewPassword ? 'text' : 'password'"
-            id="new_password"
-            formControlName="new_password"
-          />
-          <button type="button" class="eye-btn" (click)="togglePasswordVisibility('new')">
-            {{ showNewPassword ? 'Hide' : 'Show' }}
-          </button>
-          <div
-            *ngIf="passwordForm.get('new_password')?.touched && passwordForm.get('new_password')?.invalid"
-            class="error"
-          >
-            Password must be at least 8 characters.
+  <div class="modal fade" id="passwordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form [formGroup]="passwordForm" (ngSubmit)="submitPassword()">
+          <div class="modal-header">
+            <h5 class="modal-title">Update Password</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="confirm_password">Confirm Password</label>
-          <input
-            class="form-control"
-            [type]="showConfirmPassword ? 'text' : 'password'"
-            id="confirm_password"
-            formControlName="confirm_password"
-          />
-          <button type="button" class="eye-btn" (click)="togglePasswordVisibility('confirm')">
-            {{ showConfirmPassword ? 'Hide' : 'Show' }}
-          </button>
-          <div
-            *ngIf="passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirm_password')?.touched"
-            class="error"
-          >
-            Passwords do not match.
+          <div class="modal-body">
+            <!-- New Password -->
+            <div class="form-group">
+              <label for="new_password" class="form-label">New Password</label>
+              <input
+                [type]="showNewPassword() ? 'text' : 'password'"
+                class="form-control"
+                id="new_password"
+                formControlName="new_password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                (click)="togglePasswordVisibility('new')"
+              >
+                <i [class]="showNewPassword() ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill'"></i>
+              </button>
+              <div *ngIf="passwordForm.get('new_password')?.touched && passwordForm.get('new_password')?.invalid" class="error">
+                Password must be at least 8 characters.
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirm_password" class="form-label">Confirm Password</label>
+              <input
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                class="form-control"
+                id="confirm_password"
+                formControlName="confirm_password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                (click)="togglePasswordVisibility('confirm')"
+              >
+                <i [class]="showConfirmPassword() ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill'"></i>
+              </button>
+              <div *ngIf="passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirm_password')?.touched" class="error">
+                Passwords do not match.
+              </div>
+            </div>
+
+            <div *ngIf="successMessage()" class="alert alert-success">{{ successMessage() }}</div>
+            <div *ngIf="errorMessage()" class="alert alert-danger">{{ errorMessage() }}</div>
           </div>
-        </div>
 
-        <div class="modal-actions">
-          <button type="submit" [disabled]="isSubmitting" class="btn btn-primary">
-            {{ isSubmitting ? 'Updating...' : 'Update Password' }}
-          </button>
-          <button type="button" class="btn btn-secondary" (click)="closePasswordModal()">Cancel</button>
-        </div>
-
-        <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
-        <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
-      </form>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary" [disabled]="isSubmitting()">
+              {{ isSubmitting() ? 'Updating...' : 'Update Password' }}
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
   <!-- Delete Modal -->
-  <div class="modal-backdrop" *ngIf="showModal">
-    <div class="modal">
-      <h2>Confirm Delete</h2>
-      <p>Are you sure you want to delete your NGO account? This action cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn btn-danger" (click)="confirmDelete()">Delete</button>
-        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Delete</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete your NGO account? This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" (click)="confirmDelete()" data-bs-dismiss="modal">Delete</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
       </div>
     </div>
   </div>

@@ -1,5 +1,12 @@
-<a [routerLink]="['/admin/fraud']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Fraud
-     Detection</a>
-           <a [routerLink]="['/admin/reports']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Reports</a>
+<!-- Fraud & Reports Submenu -->
+<div class="fraud-reports-menu">
+  <a [routerLink]="['/admin/fraud']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Fraud Detection
+  </a>
+  <a [routerLink]="['/admin/reports']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Reports
+  </a>
+</div>
 
+<!-- Component Content -->
 <app-document-approve></app-document-approve>

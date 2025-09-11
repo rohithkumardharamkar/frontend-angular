@@ -7,7 +7,7 @@ import { CommonModule, NgIf } from '@angular/common';
   selector: 'profile',
   templateUrl: './user-profile.component.html',
   styleUrls: ['./user-profile.component.css'],
-  imports:[CommonModule,ReactiveFormsModule,NgIf],
+  imports: [CommonModule, ReactiveFormsModule, NgIf],
   standalone: true
 })
 export class UsersprofileComponent implements OnInit {
@@ -100,16 +100,12 @@ export class UsersprofileComponent implements OnInit {
     this.profileForm.markAsDirty();
   }
 
-  isPhotoMissing(): boolean {
-    return !this.previewUrl && !this.selectedFile;
-  }
-
   onSubmit(): void {
     if (!this.isEditing) return;
 
     this.markFormGroupTouched();
-    if (this.profileForm.invalid || this.isPhotoMissing()) {
-      this.errorMessage = this.isPhotoMissing() ? 'Profile photo is required.' : 'Please fill all required fields correctly.';
+    if (this.profileForm.invalid) { // photo is now optional
+      this.errorMessage = 'Please fill all required fields correctly.';
       return;
     }
 
@@ -122,6 +118,7 @@ export class UsersprofileComponent implements OnInit {
       const stringValue = value != null ? String(value) : '';
       formData.append(key, stringValue);
     });
+
     if (this.selectedFile) formData.append('user_profile_photo', this.selectedFile);
 
     this.userService.updateUserProfile(this.userId, formData).subscribe({
@@ -129,11 +126,7 @@ export class UsersprofileComponent implements OnInit {
         this.successMessage = 'Profile updated successfully!';
         this.loading = false;
         this.isEditing = false;
-
-        // Refresh the page after 2 seconds
-        setTimeout(() => {
-          window.location.reload();
-        },500);
+        setTimeout(() => window.location.reload(), 500);
       },
       error: () => { this.errorMessage = 'Failed to update profile.'; this.loading = false; }
     });

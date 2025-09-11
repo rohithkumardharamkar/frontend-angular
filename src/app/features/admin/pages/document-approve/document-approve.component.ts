@@ -18,7 +18,8 @@ export class DocumentApproveComponent implements OnInit {
   totalPages: number = 0;
   totalRecords: number = 0;
   loading: boolean = false;
-  verifyingId: number | null = null; // track which NGO is being verified
+  verifyingId: number | null = null;
+  errorMessage: string | null = null; // ✅ handles error messages
 
   constructor(
     private ngosService: NgosService,
@@ -31,6 +32,8 @@ export class DocumentApproveComponent implements OnInit {
 
   getAllNGOs(page: number): void {
     this.loading = true;
+    this.errorMessage = null; // reset before API call
+
     const params = {
       page: page,
       per_page: this.itemsPerPage
@@ -43,10 +46,21 @@ export class DocumentApproveComponent implements OnInit {
         this.totalPages = Math.ceil(this.totalRecords / this.itemsPerPage);
         this.currentPage = page;
         this.loading = false;
+
+        if (this.ngos.length === 0) {
+          this.errorMessage = 'No NGOs found.';
+        }
       },
       error: (err) => {
         console.error('Error fetching NGOs:', err);
         this.loading = false;
+
+        if (err.status === 404) {
+          this.errorMessage = 'No documents found.';
+          this.ngos = [];
+        } else {
+          this.errorMessage = 'Failed to fetch NGOs. Please try again.';
+        }
       }
     });
   }

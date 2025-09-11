@@ -1,14 +1,11 @@
-/* Container */
 .settings-container {
   max-width: 900px;
   margin: 0 auto;
   padding: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: #ffffff;
   min-height: 100vh;
 }
 
-/* Header */
 .settings-header {
   display: flex;
   justify-content: space-between;
@@ -16,29 +13,10 @@
   background: white;
   padding: 24px;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-bottom: 24px;
 }
 
-.header-content h1 {
-  margin: 0 0 4px 0;
-  font-size: 28px;
-  font-weight: 600;
-  color: #2b6777;
-}
-
-.header-content p {
-  margin: 0;
-  color: #555;
-  font-size: 14px;
-}
-
-.header-actions {
-  display: flex;
-  gap: 12px;
-}
-
-/* Buttons */
 .btn {
   padding: 10px 20px;
   border: none;
@@ -48,22 +26,32 @@
   cursor: pointer;
   transition: all 0.2s;
 }
-.btn-primary { background: #2b6777; color: white; }
-.btn-primary:hover { background: #1e4f5c; transform: translateY(-2px); }
-.btn-secondary { background: #6c757d; color: white; }
-.btn-secondary:hover { background: #545b62; }
-.btn-danger { background: #dc3545; color: white; }
-.btn-danger:hover { background: #c82333; }
-.btn-warning { background: #f0ad4e; color: white; }
-.btn-warning:hover { background: #ec971f; }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-/* Sections */
-.section { margin-bottom: 24px; }
+.btn-primary {
+  background: #2b6777;
+  color: white;
+}
+.btn-primary:hover {
+  background: #1e4f5c;
+}
+.btn-warning {
+  background: #f0ad4e;
+  color: white;
+}
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
 
-/* Form Styles */
-.form-group { margin-bottom: 20px; position: relative; }
-label { display: block; margin-bottom: 6px; font-weight: 500; color: #333; font-size: 14px; }
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
 .form-control {
   width: 100%;
   padding: 12px;
@@ -71,87 +59,21 @@ label { display: block; margin-bottom: 6px; font-weight: 500; color: #333; font-
   border: 2px solid #ddd;
   border-radius: 6px;
   font-size: 14px;
-  transition: border-color 0.2s;
-}
-.form-control:focus { outline: none; border-color: #007bff; }
-.input-btn {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  padding: 4px;
-}
-.error { color: #dc3545; font-size: 12px; margin-top: 4px; }
-.success { color: green; font-size: 14px; margin-top: 10px; }
-
-/* Modal Styles */
-.modal-backdrop {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999; /* High enough to be on top of everything */
-}
-
-.modal {
-  background: #fff;
-  padding: 25px;
-  border-radius: 8px;
-  width: 400px;
-  max-width: 90%;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  position: relative;
-  z-index: 10000; /* ensure above backdrop */
-  animation: fadeIn 0.3s ease-out;
-}
-
-.modal h2 {
-  margin-top: 0;
-  color: #2b6777;
 }
 
 .eye-btn {
   position: absolute;
-  top: 32px;
+  top: 35px;
   right: 10px;
   border: none;
   background: none;
   cursor: pointer;
   color: #2b6777;
+  font-size: 18px;
 }
 
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-20px);}
-  to { opacity: 1; transform: translateY(0);}
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .settings-header { flex-direction: column; gap: 16px; text-align: center; }
-  .header-actions { width: 100%; justify-content: center; }
-  .btn { flex: 1; }
-  .modal { margin: 20px; width: calc(100% - 40px); }
-}
-
-@media (max-width: 480px) {
-  .settings-header { padding: 20px 16px; }
-  .header-content h1 { font-size: 20px; }
-  .btn { padding: 12px 16px; font-size: 13px; }
-  .form-control { padding: 10px; }
-  .modal-body, .modal-header, .modal-footer { padding: 16px 20px; }
+.error {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
 }

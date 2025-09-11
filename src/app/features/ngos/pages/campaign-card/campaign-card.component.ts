@@ -29,7 +29,8 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
     'Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Hyderabad',
     'Kolkata', 'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow'
   ];
-  t=localStorage.getItem('user_id')
+
+  t = localStorage.getItem('user_id');
   user_data: any[] = [];
   c_d: string | undefined = '';
   user_id: string = '';
@@ -65,14 +66,12 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     console.log(this.t);
-    
     this.c_d = this.user?.user_role;
     console.log(this.c_d);
-    
+
     this.initForms();
     this.fetchData(false);
 
-    // Scroll detection with throttle
     this.scrollSub = fromEvent(window, 'scroll')
       .pipe(throttleTime(250))
       .subscribe(() => this.checkScroll());
@@ -83,11 +82,18 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
   }
 
   private initForms(): void {
+    const defaultFilters = {
+      search: '',
+      category: 'All',
+      location: 'All',
+      status: 'Active'
+    };
+
     this.filterForm = this.fb.group({
-      search: [''],
-      category: [''],
-      location: [''],
-      status: ['']
+      search: [defaultFilters.search],
+      category: [defaultFilters.category],
+      location: [defaultFilters.location],
+      status: [defaultFilters.status]
     });
 
     this.paymentForm = this.fb.group({
@@ -100,6 +106,7 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
       description: ['', Validators.required]
     });
 
+    // Listen for filter changes
     this.filterForm.valueChanges.pipe(debounceTime(300)).subscribe(() => {
       this.currentPage = 1;
       this.user_data = [];
@@ -114,9 +121,8 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
       .set('per_page', '3');
 
     if (search) params = params.set('search', search);
-    if (category) params = params.set('category', category);
-    if (location) params = params.set('location', location);
-    if (status) params = params.set('is_active', status);
+    if (category && category !== 'All') params = params.set('category', category);
+    if (location && location !== 'All') params = params.set('location', location);
 
     if (!append) this.isLoading = true;
     else this.loadingMore = true;
@@ -124,8 +130,9 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
     this.http.get<any>('http://127.0.0.1:5000/campaigns/filter', { params })
       .subscribe({
         next: (response) => {
-          if (append) this.user_data = [...this.user_data, ...(response.data || [])];
-          else this.user_data = response.data || [];
+          this.user_data = append
+            ? [...this.user_data, ...(response.data || [])]
+            : response.data || [];
 
           this.paginationInfo = response.pagination || {};
           this.totalPages = this.paginationInfo.pages || 1;
@@ -143,7 +150,14 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
   }
 
   resetFilters(): void {
-    this.filterForm.reset();
+    const defaultFilters = {
+      search: '',
+      category: 'All',
+      location: 'All',
+      status: 'Active'
+    };
+
+    this.filterForm.reset(defaultFilters);
     this.currentPage = 1;
     this.user_data = [];
     this.fetchData(false);
@@ -217,20 +231,19 @@ export class CampaignCardComponent implements OnInit, OnDestroy {
   }
 
   calculateDaysLeft(campaign: any): number {
-  if (!campaign || !campaign.campaign_date) return 0;
+    if (!campaign || !campaign.campaign_date) return 0;
 
-  const endDate = new Date(campaign.campaign_date);
-  const today = new Date();
+    const endDate = new Date(campaign.campaign_date);
+    const today = new Date();
 
-  endDate.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+    endDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
 
-  const diff = endDate.getTime() - today.getTime();
-  const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    const diff = endDate.getTime() - today.getTime();
+    const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
 
-  return Math.max(daysLeft, 0);
-}
-
+    return Math.max(daysLeft, 0);
+  }
 
   truncateText(text: string, maxLength: number = 100): string {
     if (!text) return '';
